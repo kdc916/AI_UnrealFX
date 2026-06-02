@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnrealFX AI | 나이아가라 & 머터리얼 VFX 마스터 백과사전</title>
-    <meta name="description" content="언리얼 엔진 5 나이아가라 파티클 시스템과 머터리얼 에디터 노드를 관통하는 마스터급 기술 백과사전이자 실시간 AI 가이드북 웹 앱입니다.">
+    <title>UnrealFX AI | Unreal VFX Production Reference</title>
+    <meta name="description" content="언리얼 엔진 5 Niagara, Material, VFX 최적화, Unity 마이그레이션을 위한 실무형 프로덕션 레퍼런스입니다.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
                 <div class="panel-header">
                     <div class="panel-title">
                         <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
-                        <h2>VFX 마스터 백과사전 목차</h2>
+                        <h2>Unreal VFX Production Index</h2>
                     </div>
                 </div>
 
@@ -78,6 +78,11 @@
                     <div class="search-bar-wrapper">
                         <input type="text" id="globalSearch" placeholder="이펙트, 노드, 최적화 키워드 검색... (예: 데칼, 디졸브, 오버드로, 프레넬)">
                         <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="beginner-search-hints" aria-label="초보자 빠른 이동">
+                        <button class="shortcut-chip active" data-open-chapter="0">처음 시작</button>
+                        <button class="shortcut-chip" data-open-chapter="7">Unity 번역표</button>
+                        <button class="shortcut-chip" data-search-query="안 보임">안 보일 때</button>
                     </div>
                 </div>
 
@@ -101,54 +106,40 @@
 
                 <!-- Chapters List (Table of Contents) -->
                 <div class="toc-list-wrapper">
-                    <h3>📖 가이드북 Chapters</h3>
+                    <h3>Production Guide</h3>
                     <ul class="toc-list" id="tocChaptersList">
-                        <li class="toc-item active" data-chapter="1">
-                            <span class="toc-num">01</span>
+                        <li class="toc-item beginner active" data-chapter="0">
+                            <span class="toc-num">00</span>
                             <div class="toc-info">
-                                <span class="toc-title">데칼 시스템 완전정복</span>
-                                <span class="toc-subtitle">Decal Systems & Collision Spawning</span>
-                            </div>
-                        </li>
-                        <li class="toc-item" data-chapter="2">
-                            <span class="toc-num">02</span>
-                            <div class="toc-info">
-                                <span class="toc-title">디졸브 & 소멸 이펙트</span>
-                                <span class="toc-subtitle">3D Noise Mask & Dynamic Parameter</span>
-                            </div>
-                        </li>
-                        <li class="toc-item" data-chapter="3">
-                            <span class="toc-num">03</span>
-                            <div class="toc-info">
-                                <span class="toc-title">5대 원소별 이펙트 설계법</span>
-                                <span class="toc-subtitle">Fire, Water, Lightning, Wind, Ice</span>
+                                <span class="toc-title">입문 로드맵 & 첫 이펙트</span>
+                                <span class="toc-subtitle">Unity/UE Beginner Orientation</span>
                             </div>
                         </li>
                         <li class="toc-item" data-chapter="4">
-                            <span class="toc-num">04</span>
+                            <span class="toc-num">01</span>
                             <div class="toc-info">
-                                <span class="toc-title">나이아가라 모듈 대사전</span>
-                                <span class="toc-subtitle">Niagara Emitters & Standard Modules</span>
+                                <span class="toc-title">Niagara 모듈 레퍼런스</span>
+                                <span class="toc-subtitle">Emitter Stack & Module Index</span>
                             </div>
                         </li>
                         <li class="toc-item" data-chapter="5">
-                            <span class="toc-num">05</span>
+                            <span class="toc-num">02</span>
                             <div class="toc-info">
-                                <span class="toc-title">머터리얼 노드 대사전</span>
-                                <span class="toc-subtitle">Panner, Lerp, Fresnel, DepthFade</span>
+                                <span class="toc-title">Material 노드 레퍼런스</span>
+                                <span class="toc-subtitle">Shader Nodes & VFX Usage</span>
                             </div>
                         </li>
                         <li class="toc-item" data-chapter="6">
-                            <span class="toc-num">06</span>
+                            <span class="toc-num">03</span>
                             <div class="toc-info">
-                                <span class="toc-title">VFX 최적화 & 프로파일링 백서</span>
+                                <span class="toc-title">성능 최적화 & 프로파일링</span>
                                 <span class="toc-subtitle">Overdraw, LOD, DrawCall Bottlenecks</span>
                             </div>
                         </li>
                         <li class="toc-item" data-chapter="7">
-                            <span class="toc-num">07</span>
+                            <span class="toc-num">04</span>
                             <div class="toc-info">
-                                <span class="toc-title">유니티 ➡️ 언리얼 이식 대사전</span>
+                                <span class="toc-title">Unity → Unreal 마이그레이션</span>
                                 <span class="toc-subtitle">Unity Shuriken to Niagara Mapping</span>
                             </div>
                         </li>
@@ -158,16 +149,16 @@
                 <!-- [NEW] VFX Custom AI Creator Panel -->
                 <div class="sidebar-custom-planner-panel">
                     <div class="planner-header">
-                        <h3>🧬 VFX 맞춤형 AI 설계 요청</h3>
-                        <span class="planner-badge">CUSTOM AI CREATOR</span>
+                        <h3>🧬 Custom VFX Technical Brief</h3>
+                        <span class="planner-badge">TECH ART DRAFT</span>
                     </div>
-                    <p class="planner-desc">원하는 VFX 컨셉(용암 균열 데칼, 검기 슬래시, 공기 굴절 등)을 한국어로 자유롭게 서술하세요. 전용 마스터 셰이더 노드 공식과 나이아가라 추천 세팅값을 즉각 설계해 드립니다.</p>
+                    <p class="planner-desc">원하는 VFX 컨셉(용암 균열 데칼, 검기 슬래시, 공기 굴절 등)을 한국어로 자유롭게 서술하세요. Material Graph, Niagara 구성, 플랫폼별 성능 기준을 기술 브리프로 정리합니다.</p>
                     <div class="planner-textarea-wrapper">
                         <textarea id="sidebarCustomPrompt" placeholder="구현하고 싶은 VFX 비주얼 컨셉이나 세부 기능 요구사항을 자유롭게 입력해 주세요... (예: 폭파, 쇼크웨이브, 파도, 피, 흡혈 이펙트 등)" rows="4"></textarea>
                     </div>
                     <button class="btn-generate-custom-recipe" id="btnGenerateCustomRecipe">
                         <span class="copy-glow"></span>
-                        ⚡ VFX 마스터 설계 가이드 생성
+                        ⚡ Technical Breakdown 생성
                     </button>
                 </div>
             </aside>
@@ -178,19 +169,23 @@
                 <nav class="workspace-tabs">
                     <button class="tab-btn active" data-tab="guide">
                         <svg class="tab-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
-                        <span>📖 VFX 마스터 가이드북</span>
+                        <span>📖 Production Guide</span>
+                    </button>
+                    <button class="tab-btn" data-tab="recipes">
+                        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+                        <span>🧩 Effect Technique Reference</span>
                     </button>
                     <button class="tab-btn" data-tab="chat">
                         <svg class="tab-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        <span>💬 VFX AI 마스터 실시간 질답</span>
+                        <span>💬 Technical Q&A</span>
                     </button>
                     <button class="tab-btn" data-tab="materials">
                         <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                        <span>📋 머터리얼 복사 연구소</span>
+                        <span>📋 Material Technique Library</span>
                     </button>
                     <button class="tab-btn" data-tab="niagara">
                         <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v12M6 12h12"/></svg>
-                        <span>🌀 나이아가라 빌드 마법사</span>
+                        <span>🌀 Niagara System Planner</span>
                     </button>
                 </nav>
 
@@ -201,9 +196,9 @@
                     <div class="tab-content active" id="tab-guide">
                         <!-- Chapter Header Area -->
                         <div class="guide-header-area">
-                            <span class="guide-chapter-badge" id="guideChapterBadge">CHAPTER 01</span>
-                            <h2 class="guide-chapter-title" id="guideChapterTitle">데칼 시스템 완전정복 (Decal Systems)</h2>
-                            <p class="guide-chapter-subtitle" id="guideChapterSubtitle">지면 마법진, 탄흔, 파편 폭발 그을음의 실무 Shading 및 Niagara 스폰 설계 가이드</p>
+                            <span class="guide-chapter-badge" id="guideChapterBadge">CHAPTER 00</span>
+                            <h2 class="guide-chapter-title" id="guideChapterTitle">입문 로드맵 & 첫 이펙트 (Beginner Onboarding)</h2>
+                            <p class="guide-chapter-subtitle" id="guideChapterSubtitle">유니티에서 넘어온 사용자와 언리얼 첫 사용자를 위한 작업 화면, 용어 번역, 첫 Niagara 실습 가이드</p>
                         </div>
                         
                         <!-- Rich Editorial Content Body -->
@@ -212,12 +207,31 @@
                         </div>
                     </div>
 
-                    <!-- TAB 2: AI CHAT (VFX AI 마스터 실시간 질답) -->
+                    <!-- TAB 2: EFFECT TECHNIQUE REFERENCE -->
+                    <div class="tab-content" id="tab-recipes">
+                        <div class="section-desc">
+                            <h3>🧩 Effect Technique Reference</h3>
+                            <p>데칼, 디졸브, 원소별 이펙트처럼 제작 레시피 성격이 강한 문서는 메인 가이드와 분리했습니다. 실무 제작 중 필요한 기법만 빠르게 열람하세요.</p>
+                        </div>
+                        <div class="recipe-topic-bar">
+                            <button class="recipe-topic-btn active" data-recipe-chapter="1">Decal Projection</button>
+                            <button class="recipe-topic-btn" data-recipe-chapter="2">Dissolve & Fade</button>
+                            <button class="recipe-topic-btn" data-recipe-chapter="3">Elemental VFX</button>
+                        </div>
+                        <div class="guide-header-area compact">
+                            <span class="guide-chapter-badge" id="recipeChapterBadge">TECH 01</span>
+                            <h2 class="guide-chapter-title" id="recipeChapterTitle">데칼 시스템 완전정복 (Decal Systems)</h2>
+                            <p class="guide-chapter-subtitle" id="recipeChapterSubtitle">지면 마법진, 탄흔, 파편 그을음 Shading 및 Niagara 스폰 설계 가이드</p>
+                        </div>
+                        <div class="guide-editorial-body" id="recipeEditorialBody"></div>
+                    </div>
+
+                    <!-- TAB 3: TECHNICAL Q&A -->
                     <div class="tab-content" id="tab-chat">
                         <div class="chat-intro-banner">
-                            <span class="banner-badge">MASTER ASSISTANT</span>
-                            <h3>🎓 VFX AI Master Coach</h3>
-                            <p>가이드를 읽다가 막히는 부분이 있거나, 책에 없는 고급 기술 노하우가 필요하시면 아래 질문창에 질문하세요. 최적화, 머터리얼 노드 셰이딩 등 모든 질문에 마스터급 답변을 드립니다.</p>
+                            <span class="banner-badge">TECHNICAL ASSISTANT</span>
+                            <h3>🎓 Unreal VFX Technical Q&A</h3>
+                            <p>가이드나 레퍼런스를 보다가 막히는 부분이 있으면 질문하세요. 현재는 로컬 지식 엔진으로 답변하고, 정확도 보강을 위해 관련 Epic 공식 매뉴얼 링크를 함께 안내합니다.</p>
                         </div>
 
                         <!-- Chat Messages Window -->
@@ -225,9 +239,9 @@
                             <div class="chat-message system">
                                 <div class="message-avatar">🎓</div>
                                 <div class="message-body">
-                                    <div class="sender-name">Unreal VFX Master AI</div>
+                                    <div class="sender-name">Unreal VFX Technical Assistant</div>
                                     <div class="message-text">
-                                        안녕하세요! 언리얼 마스터 AI입니다. 데칼, 디졸브, 이펙트 물리 충돌 연산, GPU 파티클 최적화 등 무엇이든 물어보세요. <br>
+                                        안녕하세요. Unreal VFX Technical Assistant입니다. 데칼, 디졸브, 이펙트 물리 충돌 연산, GPU 파티클 최적화 등 무엇이든 물어보세요. <br>
                                         현재 선택하신 <strong>[스타일라이즈드 / AAA 콘솔]</strong> 타깃 플랫폼 세팅에 입각하여 최고 깊이의 전문 답변을 제공합니다.
                                     </div>
                                 </div>
@@ -236,12 +250,58 @@
 
                         <!-- Quick Templates -->
                         <div class="quick-prompts-container">
-                            <span class="quick-label">⚡ 빠른 마스터 질문 해보기:</span>
+                            <span class="quick-label">⚡ Technical question presets by workflow:</span>
                             <div class="quick-prompts">
-                                <button class="quick-prompt-btn">🔥 바닥 데칼 마법진이 투명하고 흐릿하게 출력되는 해결 방법은?</button>
-                                <button class="quick-prompt-btn">💀 디졸브(Dissolve) 셰이더 가장자리 불타는 에너지는 어떻게 구현하나요?</button>
-                                <button class="quick-prompt-btn">⚡ 번개 이펙트에 필요한 절차적 지터(Jitter) 리본 세팅법은?</button>
-                                <button class="quick-prompt-btn">🚀 나이아가라 대량 GPU 파티클 Fixed Bounds 수동 픽스 가이드는?</button>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Actor / Blueprint</span>
+                                    <button class="quick-prompt-btn" data-prompt="Actor에 Niagara Component를 붙이고 Activate로 재사용하는 실무 구조를 알려줘">Actor Component 재사용</button>
+                                    <button class="quick-prompt-btn" data-prompt="Spawn System Attached와 Spawn System at Location은 언제 구분해서 써야 해?">Attached vs Location</button>
+                                    <button class="quick-prompt-btn" data-prompt="캐릭터 소켓에 버프 오라나 검기 이펙트를 안정적으로 붙이는 방법은?">Socket Attach</button>
+                                    <button class="quick-prompt-btn" data-prompt="Blueprint Actor 변수 값을 Niagara User Parameter로 넘기는 흐름을 알려줘">User Parameter</button>
+                                    <button class="quick-prompt-btn" data-prompt="반복 스폰되는 피격 이펙트는 Actor Pooling과 Niagara Pooling 중 뭘 봐야 해?">Pooling 설계</button>
+                                </div>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Niagara / Emitter</span>
+                                    <button class="quick-prompt-btn" data-prompt="Niagara System, Emitter, Particle Spawn, Particle Update, Renderer 차이를 실무 기준으로 설명해줘">Stack 구조</button>
+                                    <button class="quick-prompt-btn" data-prompt="GPU Compute Sim과 CPU Sim은 어떤 기준으로 선택해야 해?">CPU vs GPU Sim</button>
+                                    <button class="quick-prompt-btn" data-prompt="Fixed Bounds가 왜 필요하고 어느 정도로 잡아야 해?">Fixed Bounds</button>
+                                    <button class="quick-prompt-btn" data-prompt="Collision Event와 Event Handler를 쓰면 어떤 비용과 제약이 있어?">Collision Event</button>
+                                    <button class="quick-prompt-btn" data-prompt="Ribbon Renderer로 검기 궤적을 만들 때 자주 깨지는 부분을 알려줘">Ribbon Trail</button>
+                                    <button class="quick-prompt-btn" data-prompt="Mesh Renderer 파티클은 언제 쓰고 언제 피해야 해?">Mesh Renderer</button>
+                                </div>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Material / Shader</span>
+                                    <button class="quick-prompt-btn" data-prompt="Particle Color Bind는 Niagara와 Material 사이에서 어떤 역할을 해?">Particle Color</button>
+                                    <button class="quick-prompt-btn" data-prompt="Depth Fade와 Soft Particle Blend는 어떤 차이가 있어?">Depth Fade</button>
+                                    <button class="quick-prompt-btn" data-prompt="Fresnel Rim Light는 쉴드와 홀로그램에서 어떻게 써?">Fresnel Rim</button>
+                                    <button class="quick-prompt-btn" data-prompt="SubUV Flipbook은 실시간 시뮬레이션보다 언제 유리해?">SubUV Flipbook</button>
+                                    <button class="quick-prompt-btn" data-prompt="Channel Packed Masks로 모바일 VFX 텍스처 샘플 비용을 줄이는 방법은?">Packed Masks</button>
+                                    <button class="quick-prompt-btn" data-prompt="Alpha Erosion과 Dissolve를 Material에서 구성하는 핵심 노드는?">Alpha Erosion</button>
+                                </div>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Mobile / Optimization</span>
+                                    <button class="quick-prompt-btn" data-prompt="나이아가라 모바일 사양에서 안전한 Spawn Count와 Renderer 기준을 알려줘">Mobile Niagara</button>
+                                    <button class="quick-prompt-btn" data-prompt="모바일 VFX에서 Translucent Overdraw를 줄이는 체크리스트를 알려줘">Overdraw</button>
+                                    <button class="quick-prompt-btn" data-prompt="캐주얼 모바일용 Material Technique Library에서 우선 볼 항목은 뭐야?">Mobile Material</button>
+                                    <button class="quick-prompt-btn" data-prompt="Light Renderer와 Refraction은 모바일에서 왜 위험해?">고비용 기능</button>
+                                    <button class="quick-prompt-btn" data-prompt="Niagara LOD와 Scalability를 실무에서 어떻게 잡아야 해?">LOD / Scalability</button>
+                                </div>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Troubleshooting</span>
+                                    <button class="quick-prompt-btn" data-prompt="Niagara가 에디터에서는 보이는데 레벨에서 사라지는 원인을 순서대로 알려줘">레벨에서 사라짐</button>
+                                    <button class="quick-prompt-btn" data-prompt="파티클이 검게 보일 때 Material과 Renderer에서 어디를 확인해야 해?">검게 보임</button>
+                                    <button class="quick-prompt-btn" data-prompt="데칼이 바닥에 안 붙고 떠 보이거나 흐릿할 때 확인할 항목은?">Decal 문제</button>
+                                    <button class="quick-prompt-btn" data-prompt="이펙트가 너무 커지거나 작아질 때 언리얼 단위와 Sprite Size를 어떻게 봐야 해?">스케일 문제</button>
+                                    <button class="quick-prompt-btn" data-prompt="Particle Color Alpha가 죽어서 안 보이는 문제를 어떻게 확인해?">Alpha 문제</button>
+                                </div>
+                                <div class="quick-prompt-group">
+                                    <span class="quick-prompt-category">Unity Migration / Manual</span>
+                                    <button class="quick-prompt-btn" data-prompt="Unity Shuriken의 Start Lifetime, Start Size, Color over Lifetime은 Niagara에서 어디야?">Shuriken 매핑</button>
+                                    <button class="quick-prompt-btn" data-prompt="Unity Prefab에 Particle System 붙이던 방식을 Unreal Blueprint Actor로 바꾸는 방법은?">Prefab 전환</button>
+                                    <button class="quick-prompt-btn" data-prompt="언리얼 공식 매뉴얼에서 Niagara 모듈 레퍼런스는 어디를 봐야 해?">Niagara 매뉴얼</button>
+                                    <button class="quick-prompt-btn" data-prompt="언리얼 공식 매뉴얼에서 Material Expression과 Parameter 문서는 어디를 봐야 해?">Material 매뉴얼</button>
+                                    <button class="quick-prompt-btn" data-prompt="Actor와 Component 공식 매뉴얼 위치를 안내해줘">Actor 매뉴얼</button>
+                                </div>
                             </div>
                         </div>
 
@@ -254,35 +314,70 @@
                         </div>
                     </div>
 
-                    <!-- TAB 3: MATERIAL BLUEPRINT COPY LAB -->
+                    <!-- TAB 4: MATERIAL TECHNIQUE LIBRARY -->
                     <div class="tab-content" id="tab-materials">
                         <div class="section-desc">
-                            <h3>📋 Master Material Expression Clipboard Lab</h3>
-                            <p>실제 Unreal Engine 5 머터리얼 에디터 노드 구성과 핵심 작동 원리를 시각화합니다. 아래 프리셋 중 하나를 선택하고, **[언리얼 엔진 노드 복사]** 버튼을 누른 뒤 에디터에서 **Ctrl+V**를 누르면 완벽히 동일한 노드가 생성됩니다!</p>
+                            <h3>📋 Material Technique Library</h3>
+                            <p>콘솔/PC/캐주얼 프로젝트에서 반복적으로 쓰이는 VFX 셰이더 노드 패턴을 검색하고 비교하는 실무 레퍼런스입니다. 선택한 기술은 그래프 구조, 노드 역할, 복사용 Unreal 노드 블록으로 확인할 수 있습니다.</p>
+                        </div>
+                        <div class="material-library-search">
+                            <input type="text" id="materialPresetSearch" placeholder="기술명, 플랫폼, 용도 검색... (예: mobile, overdraw, fresnel, decal, flipbook, dissolve)">
                         </div>
 
-                        <div class="materials-category-title">🎯 Essential & Core (기초 필수 셰이더)</div>
+                        <div class="materials-category-title">Core VFX Shading</div>
                         <div class="materials-preset-bar">
-                            <button class="node-preset-btn active" data-node="glow">🔥 발광 스크롤 (Glowing Panner)</button>
-                            <button class="node-preset-btn" data-node="emissive">💡 이미션 글로우 (Emissive Boost)</button>
-                            <button class="node-preset-btn" data-node="slashribbon">⚔️ 검기 궤적 리본 (Ribbon Trail)</button>
+                            <button class="node-preset-btn active" data-node="glow">Glowing Panner</button>
+                            <button class="node-preset-btn" data-node="emissive">Emissive Boost</button>
+                            <button class="node-preset-btn" data-node="slashribbon">Ribbon Trail Mask</button>
+                            <button class="node-preset-btn" data-node="particlecolor">Particle Color Bind</button>
+                            <button class="node-preset-btn" data-node="flipbook">SubUV Flipbook</button>
+                            <button class="node-preset-btn" data-node="alphaerosion">Alpha Erosion</button>
                         </div>
 
-                        <div class="materials-category-title">🔮 Advanced Mechanics (고급 특수 셰이더)</div>
+                        <div class="materials-category-title">Advanced Surface & Screen</div>
                         <div class="materials-preset-bar">
-                            <button class="node-preset-btn" data-node="decal">💾 DBuffer 데칼 요철 (DBuffer Decal)</button>
-                            <button class="node-preset-btn" data-node="parallax">🔮 패럴렉스 크리스탈 (3D Parallax)</button>
-                            <button class="node-preset-btn" data-node="distortion">🌀 화면 굴절 왜곡 (Screen Distortion)</button>
-                            <button class="node-preset-btn" data-node="shockwave">💥 충격파 쇼크웨이브 (Shockwave Ring)</button>
+                            <button class="node-preset-btn" data-node="decal">DBuffer Decal</button>
+                            <button class="node-preset-btn" data-node="parallax">Parallax / BumpOffset</button>
+                            <button class="node-preset-btn" data-node="distortion">Screen Distortion</button>
+                            <button class="node-preset-btn" data-node="shockwave">Radial Shockwave</button>
+                            <button class="node-preset-btn" data-node="fresnelrim">Fresnel Rim Light</button>
+                            <button class="node-preset-btn" data-node="depthfade">Depth Fade Soft Edge</button>
+                            <button class="node-preset-btn" data-node="worldaligned">World Aligned UV</button>
+                            <button class="node-preset-btn" data-node="vertexoffset">Vertex Offset Motion</button>
                         </div>
 
-                        <div class="materials-category-title">🌋 Elemental & Atmospheric (원소 및 기체 대기)</div>
+                        <div class="materials-category-title">Elemental, Atmospheric & Platform</div>
                         <div class="materials-preset-bar">
-                            <button class="node-preset-btn" data-node="smoke6way">☁️ 6방향 라이팅 연기 (6-Way Smoke)</button>
-                            <button class="node-preset-btn" data-node="firecel">🌋 카툰 스타일 화염 (Cel Fire)</button>
-                            <button class="node-preset-btn" data-node="liquidblood">🩸 점성 피 & 물결 (Fluid Liquid)</button>
-                            <button class="node-preset-btn" data-node="gasfog">🌫️ 기체 안개 스크롤 (Soft Gas Fog)</button>
-                            <button class="node-preset-btn" data-node="glitch">🤖 SF 네온 글리치 (Cyber Glitch)</button>
+                            <button class="node-preset-btn" data-node="smoke6way">6-Way Lit Smoke</button>
+                            <button class="node-preset-btn" data-node="firecel">Cel Fire</button>
+                            <button class="node-preset-btn" data-node="liquidblood">Fluid Liquid</button>
+                            <button class="node-preset-btn" data-node="gasfog">Soft Gas Fog</button>
+                            <button class="node-preset-btn" data-node="glitch">Cyber Glitch</button>
+                            <button class="node-preset-btn" data-node="mobileadditive">Mobile Additive Sprite</button>
+                            <button class="node-preset-btn" data-node="softparticle">Soft Particle Blend</button>
+                            <button class="node-preset-btn" data-node="channelpacked">Channel Packed Masks</button>
+                            <button class="node-preset-btn" data-node="hueramp">Hue Ramp / Gradient</button>
+                            <button class="node-preset-btn" data-node="cheapnoise">Cheap Procedural Noise</button>
+                        </div>
+
+                        <div class="materials-category-title">Masks, UV, Utility & Production</div>
+                        <div class="materials-preset-bar">
+                            <button class="node-preset-btn" data-node="spheremask">Sphere Mask Reveal</button>
+                            <button class="node-preset-btn" data-node="radialgradient">Radial Gradient Mask</button>
+                            <button class="node-preset-btn" data-node="dithertaa">Dither Temporal AA Fade</button>
+                            <button class="node-preset-btn" data-node="distancemask">Distance Cull Fade</button>
+                            <button class="node-preset-btn" data-node="cameradepth">Camera Depth Fade</button>
+                            <button class="node-preset-btn" data-node="flowmap">Flow Map Distortion</button>
+                            <button class="node-preset-btn" data-node="normalblend">Normal Map Blend</button>
+                            <button class="node-preset-btn" data-node="twopanner">Two Panner Noise</button>
+                            <button class="node-preset-btn" data-node="uvrotate">Rotator UV Motion</button>
+                            <button class="node-preset-btn" data-node="objectmask">Object Position Mask</button>
+                            <button class="node-preset-btn" data-node="distancefield">Distance Field Fade</button>
+                            <button class="node-preset-btn" data-node="runtimeparam">Runtime Scalar Parameter</button>
+                            <button class="node-preset-btn" data-node="materialfunction">Material Function Wrapper</button>
+                            <button class="node-preset-btn" data-node="flipbookblend">Flipbook Frame Blend</button>
+                            <button class="node-preset-btn" data-node="vertexcolor">Vertex Color Mask</button>
+                            <button class="node-preset-btn" data-node="desaturation">Desaturation Hit Flash</button>
                         </div>
 
                         <!-- Interactive Node Visual Workspace in Split Columns -->
@@ -298,11 +393,11 @@
                                 <!-- [NEW] AI Node Prompt Console -->
                                 <div class="node-prompt-console">
                                     <div class="console-header">
-                                        <span class="console-badge">AI SHADER LAB ENGINE</span>
-                                        <h4>🧬 실시간 셰이더 노드 AI 갱신 콘솔</h4>
+                                        <span class="console-badge">SHADER PARAMETER ASSIST</span>
+                                        <h4>🧬 Material Graph Adjustment Console</h4>
                                     </div>
                                     <div class="console-feedback-area" id="nodePromptFeedback">
-                                        💡 <em>"Panner Y-Speed를 -1.5로 지정해줘"</em> 또는 <em>"발광 강도를 80으로 올려줘"</em> 또는 <em>"Depth Fade 노드 추가해줘"</em>라고 지시해 보세요. 실시간으로 노드 구조와 클립보드가 갱신됩니다!
+                                        💡 <em>"Panner Y-Speed를 -1.5로 지정해줘"</em>, <em>"발광 강도를 80으로 올려줘"</em>, <em>"Depth Fade 노드 추가해줘"</em>처럼 입력하면 현재 그래프와 복사용 블록을 갱신합니다.
                                     </div>
                                     <div class="console-input-area">
                                         <input type="text" id="nodePromptInput" placeholder="셰이더 속성 변경 또는 노드 추가 명령을 입력하세요... (엔터 또는 갱신)">
@@ -318,7 +413,7 @@
                                     </div>
                                     <button class="btn-copy-ue-code" id="btnCopyUeNodes">
                                         <span class="copy-glow"></span>
-                                        📋 Unreal Engine 노드 복사 (Ctrl+V용)
+                                        📋 Copy Unreal Material Nodes
                                     </button>
                                 </div>
                             </div>
@@ -327,7 +422,7 @@
                             <div class="materials-inspector-sidebar">
                                 <div id="inspector-default-msg" class="inspector-empty-state">
                                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 36px; height: 36px; stroke: var(--text-muted); margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                                    <p style="font-size: 12px; line-height: 1.5; color: var(--text-muted);">좌측 노드 그래프에서 개별 <strong>노드를 마우스로 클릭</strong>해 보세요.<br><br>각 노드의 상세 역할, 입력 핀 연결 이유, 실무 이펙트 공식 분석이 나타납니다.</p>
+                                    <p style="font-size: 12px; line-height: 1.5; color: var(--text-muted);">좌측 그래프에서 개별 <strong>노드</strong>를 선택하면 역할, 연결 이유, 실무 활용식을 확인할 수 있습니다.</p>
                                 </div>
                                 <div id="inspector-details" class="inspector-details-card" style="display: none;">
                                     <div class="inspector-card-header" style="border-bottom: 1px solid var(--bg-card-border); padding-bottom: 10px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px;">
@@ -346,21 +441,25 @@
                                         <span class="inspector-section-label" style="font-size: 10px; font-weight: 700; color: var(--cyan-wire); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;">🎬 활용 이펙트 공식 (VFX Formula)</span>
                                         <div class="inspector-section-content" id="insEffectsText" style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.02); padding: 8px 10px; border-radius: 6px; white-space: pre-line;">...</div>
                                     </div>
+                                    <div class="inspector-section" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
+                                        <span class="inspector-section-label" style="font-size: 10px; font-weight: 700; color: var(--epic-orange); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;">🌐 Official Unreal Documentation</span>
+                                        <div class="inspector-section-content inspector-doc-links" id="insDocLinks" style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.02); padding: 8px 10px; border-radius: 6px;">...</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Copy Feedback Alert -->
                         <div class="copy-alert" id="copyAlert">
-                            Unreal Engine 클립보드 데이터 복사 완료! 이제 언리얼 머터리얼 그래프에서 Ctrl+V를 누르세요.
+                            Unreal Material node clipboard data copied. Paste in the Material Editor with Ctrl+V.
                         </div>
                     </div>
 
-                    <!-- TAB 4: NIAGARA WIZARD -->
+                    <!-- TAB 5: NIAGARA SYSTEM PLANNER -->
                     <div class="tab-content" id="tab-niagara">
                         <div class="section-desc">
-                            <h3>🌀 나이아가라 이미터 레시피 메이커</h3>
-                            <p>만들고 싶은 VFX의 카테고리, 스타일, 플랫폼 사양을 조절하여 마스터의 Niagara 이미터 구조 레시피를 일목요연하게 도출해 냅니다.</p>
+                            <h3>🌀 Niagara System Planner</h3>
+                            <p>VFX 카테고리, 아트 스타일, 플랫폼 사양을 기준으로 Niagara System/Emitter 구성안을 도출합니다.</p>
                         </div>
 
                         <div class="niagara-wizard-form">
@@ -391,7 +490,7 @@
                                 </div>
                             </div>
                             <button class="btn-generate-recipe" id="btnGenerateRecipe">
-                                🌀 나이아가라 마스터 설계 가이드 생성하기
+                                🌀 Generate Niagara System Brief
                             </button>
                         </div>
 

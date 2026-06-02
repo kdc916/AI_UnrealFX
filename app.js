@@ -17,23 +17,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // Active state tracking
     let activeStyle = 'stylized'; 
     let activeTier = 'aaa';       
-    let currentChapterId = '1';
+    let currentChapterId = '0';
 
     // Elements
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
     const tocItems = document.querySelectorAll('.toc-item');
     const globalSearchInput = document.getElementById('globalSearch');
+    const beginnerShortcutBtns = document.querySelectorAll('.shortcut-chip');
     
     const guideChapterBadge = document.getElementById('guideChapterBadge');
     const guideChapterTitle = document.getElementById('guideChapterTitle');
     const guideChapterSubtitle = document.getElementById('guideChapterSubtitle');
     const guideEditorialBody = document.getElementById('guideEditorialBody');
+    const recipeTopicBtns = document.querySelectorAll('.recipe-topic-btn');
+    const recipeChapterBadge = document.getElementById('recipeChapterBadge');
+    const recipeChapterTitle = document.getElementById('recipeChapterTitle');
+    const recipeChapterSubtitle = document.getElementById('recipeChapterSubtitle');
+    const recipeEditorialBody = document.getElementById('recipeEditorialBody');
+    const materialPresetSearch = document.getElementById('materialPresetSearch');
 
     // Initial load wrapped in a safe block to prevent halting of DOM event bindings!
     try {
         if (aiEngine) updateChapterContent(currentChapterId);
         if (materialLab) materialLab.renderGraph('glow');
+        renderTechniqueRecipe('1');
         generateWizardRecipe();
     } catch (e) {
         console.error("Initial load rendering error:", e);
@@ -72,18 +80,68 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sidebar Chapters list clicks
     tocItems.forEach(item => {
         item.addEventListener('click', () => {
-            tocItems.forEach(b => b.classList.remove('active'));
-            item.classList.add('active');
-            
-            currentChapterId = item.getAttribute('data-chapter');
-            try {
-                updateChapterContent(currentChapterId);
-            } catch(e) {
-                console.error(e);
-            }
-            switchTab('guide');
+            openChapter(item.getAttribute('data-chapter'));
         });
     });
+
+    beginnerShortcutBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            beginnerShortcutBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const targetChapter = btn.getAttribute('data-open-chapter');
+            const searchQuery = btn.getAttribute('data-search-query');
+
+            if (targetChapter) {
+                openChapter(targetChapter);
+                if (globalSearchInput) globalSearchInput.value = '';
+            } else if (searchQuery && globalSearchInput) {
+                globalSearchInput.value = searchQuery;
+                globalSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+    });
+
+    recipeTopicBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            recipeTopicBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTechniqueRecipe(btn.getAttribute('data-recipe-chapter'));
+            switchTab('recipes');
+        });
+    });
+
+    function renderTechniqueRecipe(chapterId) {
+        if (!aiEngine || !chapterId) return;
+        const chapter = aiEngine.getChapter(chapterId);
+        if (!chapter) return;
+
+        if (recipeChapterBadge) recipeChapterBadge.innerText = `TECH ${chapter.num}`;
+        if (recipeChapterTitle) recipeChapterTitle.innerText = chapter.title;
+        if (recipeChapterSubtitle) recipeChapterSubtitle.innerText = chapter.subtitle;
+        if (recipeEditorialBody) recipeEditorialBody.innerHTML = formatMarkdown(chapter.content);
+    }
+
+    function openChapter(chapterId) {
+        if (!chapterId) return;
+        currentChapterId = chapterId;
+        tocItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('data-chapter') === chapterId);
+        });
+        beginnerShortcutBtns.forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-open-chapter') === chapterId);
+        });
+
+        try {
+            updateChapterContent(chapterId);
+        } catch(e) {
+            console.error(e);
+        }
+
+        switchTab('guide');
+        const tabGuideEl = document.getElementById('tab-guide');
+        if (tabGuideEl) tabGuideEl.scrollTop = 0;
+    }
 
     // Custom AI Planner Recipe generation click listener
     const btnGenerateCustomRecipe = document.getElementById('btnGenerateCustomRecipe');
@@ -230,16 +288,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             else if (termLower.includes('shockwave') || termLower.includes('충격')) preset = 'shockwave';
                             else if (termLower.includes('step') || termLower.includes('임계')) preset = 'firecel';
                             
-                            actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="materials" data-preset="${preset}">⚡ 연구소 이동</button>`;
+                            actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="materials" data-preset="${preset}">⚡ Material Library</button>`;
                         } else if (cat === 'niagara') {
-                            actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 위자드 이동</button>`;
+                            actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 Niagara Planner</button>`;
                         } else if (cat === 'unity') {
                             // Unity Shuriken mapping redirects to Niagara Wizard or Material Copy Lab depending on module
                             const termLower = t.term.toLowerCase();
                             if (termLower.includes('color') || termLower.includes('size') || termLower.includes('renderer')) {
-                                actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 위자드 이동</button>`;
+                                actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 Niagara Planner</button>`;
                             } else {
-                                actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 위자드 이동</button>`;
+                                actionButton = `<button class="glossary-action-btn jump-to-tab" data-target="niagara">🌀 Niagara Planner</button>`;
                             }
                         }
 
@@ -471,10 +529,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // 5. Headers & Separators
-            if (line.startsWith('### ')) {
-                html += `<h3>${parseInlineMarkdown(line.substring(4))}</h3>`;
-            } else if (line.startsWith('#### ')) {
+            if (line.startsWith('#### ')) {
                 html += `<h4>${parseInlineMarkdown(line.substring(5))}</h4>`;
+            } else if (line.startsWith('### ')) {
+                html += `<h3>${parseInlineMarkdown(line.substring(4))}</h3>`;
             } else if (line.startsWith('## ')) {
                 html += `<h2>${parseInlineMarkdown(line.substring(3))}</h2>`;
             } else if (line.startsWith('---')) {
@@ -494,6 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function parseInlineMarkdown(line) {
         if (!line) return '';
         return line
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/`([^`]+)`/g, '<code>$1</code>');
     }
@@ -514,10 +573,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const techniqueRoute = findTechniqueRoute(query);
+            if (techniqueRoute) {
+                recipeTopicBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-recipe-chapter') === techniqueRoute);
+                });
+                renderTechniqueRecipe(techniqueRoute);
+                switchTab('recipes');
+                return;
+            }
+
             // Search match in chapters
             let bestChapterId = null;
             if (aiEngine) {
                 for (let id in aiEngine.chapters) {
+                    if (['1', '2', '3'].includes(id)) continue;
                     const ch = aiEngine.chapters[id];
                     if (ch.title.toLowerCase().includes(query) || 
                         ch.content.toLowerCase().includes(query) || 
@@ -529,12 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (bestChapterId) {
-                currentChapterId = bestChapterId;
-                tocItems.forEach(item => {
-                    item.classList.toggle('active', item.getAttribute('data-chapter') === bestChapterId);
-                });
-                updateChapterContent(bestChapterId);
-                switchTab('guide');
+                openChapter(bestChapterId);
                 
                 // Scroll sidebar TOC to that item
                 const targetTocItem = document.querySelector(`.toc-item[data-chapter="${bestChapterId}"]`);
@@ -542,6 +607,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     targetTocItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
             }
+        });
+    }
+
+    function findTechniqueRoute(query) {
+        const decalKeys = ['데칼', 'decal', 'dbuffer', '탄흔', '마법진'];
+        const dissolveKeys = ['디졸브', 'dissolve', '소멸', 'fade', 'erosion'];
+        const elementalKeys = ['화염', '불', 'fire', '물', 'water', '번개', 'lightning', '바람', 'wind', '얼음', 'ice', '원소'];
+
+        if (decalKeys.some(key => query.includes(key))) return '1';
+        if (dissolveKeys.some(key => query.includes(key))) return '2';
+        if (elementalKeys.some(key => query.includes(key))) return '3';
+        return null;
+    }
+
+    if (materialPresetSearch) {
+        materialPresetSearch.addEventListener('input', () => {
+            const query = materialPresetSearch.value.trim().toLowerCase();
+            document.querySelectorAll('.node-preset-btn').forEach(btn => {
+                const text = btn.innerText.toLowerCase();
+                const key = (btn.getAttribute('data-node') || '').toLowerCase();
+                const info = materialLab && materialLab.nodeDescriptions ? materialLab.nodeDescriptions[key] : null;
+                const haystack = `${text} ${key} ${info ? info.title + ' ' + info.desc : ''}`.toLowerCase();
+                btn.style.display = !query || haystack.includes(query) ? 'inline-flex' : 'none';
+            });
         });
     }
 
@@ -618,7 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             if (aiEngine) {
                 const response = aiEngine.processQuery(text);
-                appendMessage('ai', '🎓', 'Unreal VFX Master AI', response);
+                        appendMessage('ai', '🎓', 'Unreal VFX Technical Assistant', response);
                 chatWindow.scrollTop = chatWindow.scrollHeight;
             }
         }, 300);
@@ -639,7 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const quickBtns = document.querySelectorAll('.quick-prompt-btn');
     quickBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            const promptText = btn.innerText.substring(2); // Strip emoji
+            const promptText = btn.getAttribute('data-prompt') || btn.innerText;
             if (chatInput) {
                 chatInput.value = promptText;
                 sendChatMessage();
@@ -669,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================
-    // 6. MATERIAL BLUEPRINT COPY LAB CONTROLLER
+    // 6. MATERIAL TECHNIQUE LIBRARY CONTROLLER
     // ==========================================
     const nodePresetBtns = document.querySelectorAll('.node-preset-btn');
     nodePresetBtns.forEach(btn => {
@@ -741,7 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================
-    // 7. NIAGARA RECIPE WIZARD CONTROLLER
+    // 7. NIAGARA SYSTEM PLANNER CONTROLLER
     // ==========================================
     const btnGenerateRecipe = document.getElementById('btnGenerateRecipe');
     

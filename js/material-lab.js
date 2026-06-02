@@ -257,7 +257,8 @@ End Object`
                 { id: 'n3', title: 'Panner', type: 'math', x: 190, y: 60, inPins: ['Coordinate', 'Time'], outPins: ['UV'] },
                 { id: 'n4', title: 'Noise Texture', type: 'math', x: 340, y: 60, inPins: ['UV'], outPins: ['RGB', 'R'] },
                 { id: 'n5', title: 'Constant (50)', type: 'const', x: 340, y: 180, outPins: ['Value'] },
-                { id: 'n6', title: 'Multiply', type: 'math', x: 480, y: 90, inPins: ['A', 'B'], outPins: ['Out'] }
+                { id: 'n6', title: 'Multiply', type: 'math', x: 480, y: 90, inPins: ['A', 'B'], outPins: ['Out'] },
+                { id: 'n7', title: 'Material Output', type: 'output', x: 620, y: 100, inPins: ['Emissive'], outPins: [] }
             ],
             emissive: [
                 { id: 'n1', title: 'Constant3Vector', type: 'input', x: 20, y: 30, outPins: ['RGB'] },
@@ -276,74 +277,80 @@ End Object`
             decal: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 20, outPins: ['UV'] },
                 { id: 'n2', title: 'Panner', type: 'math', x: 180, y: 20, inPins: ['Coordinate'], outPins: ['UV'] },
-                { id: 'n3', title: 'DBuffer Normal', type: 'math', x: 330, y: 20, inPins: ['UV'], outPins: ['RGB', 'Normal'] },
-                { id: 'n4', title: 'Emissive Color', type: 'input', x: 180, y: 160, outPins: ['RGB'] },
+                { id: 'n3', title: 'Texture Sample (Normal)', type: 'math', x: 330, y: 20, inPins: ['UV'], outPins: ['RGB', 'Normal'] },
+                { id: 'n4', title: 'Constant3Vector', type: 'input', x: 180, y: 160, outPins: ['RGB'] },
                 { id: 'n5', title: 'Constant (35)', type: 'const', x: 180, y: 240, outPins: ['Value'] },
                 { id: 'n6', title: 'Multiply', type: 'math', x: 340, y: 170, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n7', title: 'Decal Result', type: 'output', x: 480, y: 90, inPins: ['Normal', 'Emissive'], outPins: [] }
+                { id: 'n7', title: 'Material Output', type: 'output', x: 480, y: 90, inPins: ['Normal', 'Emissive'], outPins: [] }
             ],
             parallax: [
-                { id: 'n1', title: 'CameraVector', type: 'input', x: 20, y: 30, outPins: ['Vector'] },
-                { id: 'n2', title: 'BumpOffset', type: 'math', x: 180, y: 60, inPins: ['CameraVector', 'Coordinate'], outPins: ['Offset'] },
-                { id: 'n3', title: 'TexCoord', type: 'input', x: 20, y: 120, outPins: ['UV'] },
-                { id: 'n4', title: 'Texture Sample', type: 'math', x: 340, y: 60, inPins: ['UVs'], outPins: ['RGB'] },
-                { id: 'n5', title: 'Emissive Color', type: 'output', x: 500, y: 80, inPins: ['Emissive'], outPins: [] }
+                { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 40, outPins: ['UV'] },
+                { id: 'n2', title: 'Height Texture Sample', type: 'math', x: 180, y: 20, inPins: ['UV'], outPins: ['R'] },
+                { id: 'n3', title: 'BumpOffset', type: 'math', x: 360, y: 60, inPins: ['Coordinate', 'Height'], outPins: ['UV'] },
+                { id: 'n4', title: 'Texture Sample', type: 'math', x: 520, y: 60, inPins: ['UV'], outPins: ['RGB'] },
+                { id: 'n5', title: 'Material Output', type: 'output', x: 680, y: 80, inPins: ['Emissive'], outPins: [] }
             ],
             distortion: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 20, outPins: ['UV'] },
                 { id: 'n2', title: 'Panner', type: 'math', x: 170, y: 20, inPins: ['Coordinate'], outPins: ['UV'] },
-                { id: 'n3', title: 'Normal Texture', type: 'math', x: 310, y: 20, inPins: ['UV'], outPins: ['RGB'] },
+                { id: 'n3', title: 'Texture Sample (Normal)', type: 'math', x: 310, y: 20, inPins: ['UV'], outPins: ['RGB'] },
                 { id: 'n4', title: 'Constant (0.06)', type: 'const', x: 170, y: 150, outPins: ['Value'] },
                 { id: 'n5', title: 'Multiply', type: 'math', x: 460, y: 80, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n6', title: 'Refraction Base', type: 'output', x: 590, y: 90, inPins: ['Refraction'], outPins: [] }
+                { id: 'n6', title: 'Material Output', type: 'output', x: 590, y: 90, inPins: ['Refraction'], outPins: [] }
             ],
             shockwave: [
                 { id: 'n1', title: 'RadialGradient', type: 'input', x: 20, y: 30, outPins: ['Out'] },
                 { id: 'n2', title: 'Sine (Period: 0.2)', type: 'math', x: 180, y: 30, inPins: ['In'], outPins: ['Out'] },
                 { id: 'n3', title: 'Constant (15)', type: 'const', x: 20, y: 130, outPins: ['Value'] },
                 { id: 'n4', title: 'Multiply', type: 'math', x: 310, y: 60, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n5', title: 'Normal Vector', type: 'input', x: 310, y: 160, outPins: ['RGB'] },
+                { id: 'n5', title: 'Vector Parameter', type: 'input', x: 310, y: 160, outPins: ['RGB'] },
                 { id: 'n6', title: 'Multiply', type: 'math', x: 450, y: 90, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n7', title: 'Normal Result', type: 'output', x: 590, y: 100, inPins: ['Normal'], outPins: [] }
+                { id: 'n7', title: 'Material Output', type: 'output', x: 590, y: 100, inPins: ['Normal'], outPins: [] }
             ],
             smoke6way: [
-                { id: 'n1', title: 'LightDirWS', type: 'input', x: 20, y: 30, outPins: ['Vector'] },
+                { id: 'n1', title: 'Vector Parameter', type: 'input', x: 20, y: 30, outPins: ['Vector'] },
                 { id: 'n2', title: 'DotProduct', type: 'math', x: 180, y: 60, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n3', title: '6Way Normal Map', type: 'math', x: 20, y: 130, outPins: ['RGB'] },
+                { id: 'n3', title: 'Texture Sample', type: 'math', x: 20, y: 130, outPins: ['RGB'] },
                 { id: 'n4', title: 'Multiply', type: 'math', x: 320, y: 90, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n5', title: 'Emissive Base', type: 'output', x: 480, y: 100, inPins: ['Emissive'], outPins: [] }
+                { id: 'n5', title: 'Material Output', type: 'output', x: 480, y: 100, inPins: ['Emissive'], outPins: [] }
             ],
             firecel: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 20, outPins: ['UV'] },
                 { id: 'n2', title: 'Panner', type: 'math', x: 170, y: 20, inPins: ['Coordinate'], outPins: ['UV'] },
                 { id: 'n3', title: 'Noise Texture', type: 'math', x: 310, y: 20, inPins: ['UV'], outPins: ['R'] },
                 { id: 'n4', title: 'Step (Cel Border)', type: 'math', x: 460, y: 60, inPins: ['In', 'Threshold'], outPins: ['Out'] },
-                { id: 'n5', title: 'Constant (5)', type: 'const', x: 310, y: 150, outPins: ['Value'] },
-                { id: 'n6', title: 'Multiply Glow', type: 'output', x: 590, y: 90, inPins: ['A', 'B'], outPins: [] }
+                { id: 'n5', title: 'Scalar Parameter (Threshold)', type: 'const', x: 310, y: 150, outPins: ['Value'] },
+                { id: 'n6', title: 'Constant (5)', type: 'const', x: 460, y: 180, outPins: ['Value'] },
+                { id: 'n7', title: 'Multiply', type: 'math', x: 610, y: 90, inPins: ['A', 'B'], outPins: ['Out'] },
+                { id: 'n8', title: 'Material Output', type: 'output', x: 760, y: 95, inPins: ['Emissive'], outPins: [] }
             ],
             liquidblood: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 30, outPins: ['UV'] },
-                { id: 'n2', title: 'Normal Scroller', type: 'math', x: 180, y: 30, inPins: ['Coordinate'], outPins: ['Normal'] },
-                { id: 'n3', title: 'Blood Vector', type: 'const', x: 180, y: 140, outPins: ['RGB'] },
-                { id: 'n4', title: 'Depth Fade (150)', type: 'math', x: 340, y: 60, inPins: ['In'], outPins: ['Out'] },
-                { id: 'n5', title: 'Multiply', type: 'math', x: 480, y: 90, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n6', title: 'Emissive Result', type: 'output', x: 610, y: 100, inPins: ['Emissive'], outPins: [] }
+                { id: 'n2', title: 'Panner', type: 'math', x: 180, y: 30, inPins: ['Coordinate'], outPins: ['UV'] },
+                { id: 'n3', title: 'Texture Sample (Normal)', type: 'math', x: 340, y: 20, inPins: ['UV'], outPins: ['RGB', 'Normal'] },
+                { id: 'n4', title: 'Constant (0.08)', type: 'const', x: 340, y: 140, outPins: ['Value'] },
+                { id: 'n5', title: 'Multiply', type: 'math', x: 500, y: 70, inPins: ['A', 'B'], outPins: ['Out'] },
+                { id: 'n6', title: 'Depth Fade (150)', type: 'math', x: 500, y: 180, outPins: ['Out'] },
+                { id: 'n7', title: 'Material Output', type: 'output', x: 660, y: 100, inPins: ['Normal', 'Opacity'], outPins: [] }
             ],
             gasfog: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 20, outPins: ['UV'] },
                 { id: 'n2', title: 'Panner A', type: 'math', x: 170, y: 20, inPins: ['Coordinate'], outPins: ['UVs'] },
                 { id: 'n3', title: 'Panner B', type: 'math', x: 170, y: 120, inPins: ['Coordinate'], outPins: ['UVs'] },
-                { id: 'n4', title: 'Multiply Noise', type: 'math', x: 310, y: 70, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n5', title: 'Depth Fade (200)', type: 'math', x: 450, y: 80, inPins: ['FadeDistance'], outPins: ['Out'] },
-                { id: 'n6', title: 'Opacity Result', type: 'output', x: 590, y: 90, inPins: ['Opacity'], outPins: [] }
+                { id: 'n4', title: 'Texture Sample A', type: 'math', x: 330, y: 20, inPins: ['UV'], outPins: ['R'] },
+                { id: 'n5', title: 'Texture Sample B', type: 'math', x: 330, y: 120, inPins: ['UV'], outPins: ['R'] },
+                { id: 'n6', title: 'Multiply', type: 'math', x: 500, y: 70, inPins: ['A', 'B'], outPins: ['Out'] },
+                { id: 'n7', title: 'Depth Fade (200)', type: 'math', x: 500, y: 190, outPins: ['Out'] },
+                { id: 'n8', title: 'Multiply', type: 'math', x: 650, y: 100, inPins: ['A', 'B'], outPins: ['Out'] },
+                { id: 'n9', title: 'Material Output', type: 'output', x: 800, y: 110, inPins: ['Opacity'], outPins: [] }
             ],
             glitch: [
                 { id: 'n1', title: 'TexCoord', type: 'input', x: 20, y: 30, outPins: ['UV'] },
                 { id: 'n2', title: 'Time', type: 'input', x: 20, y: 120, outPins: ['Time'] },
                 { id: 'n3', title: 'Sine (Period: 0.1)', type: 'math', x: 160, y: 90, inPins: ['In'], outPins: ['Out'] },
-                { id: 'n4', title: 'Step Jolt', type: 'math', x: 300, y: 80, inPins: ['In'], outPins: ['Out'] },
+                { id: 'n4', title: 'Step', type: 'math', x: 300, y: 80, inPins: ['In'], outPins: ['Out'] },
                 { id: 'n5', title: 'Add (Offset)', type: 'math', x: 440, y: 60, inPins: ['A', 'B'], outPins: ['Out'] },
-                { id: 'n6', title: 'Glitch Result', type: 'output', x: 580, y: 70, inPins: ['Emissive'], outPins: [] }
+                { id: 'n6', title: 'Material Output', type: 'output', x: 580, y: 70, inPins: ['Emissive'], outPins: [] }
             ]
         };
 
@@ -406,7 +413,8 @@ End Object`
                 { from: 'n2', fromPin: 'Time', to: 'n3', toPin: 'Time' },
                 { from: 'n3', fromPin: 'UV', to: 'n4', toPin: 'UV' },
                 { from: 'n4', fromPin: 'R', to: 'n6', toPin: 'A' },
-                { from: 'n5', fromPin: 'Value', to: 'n6', toPin: 'B' }
+                { from: 'n5', fromPin: 'Value', to: 'n6', toPin: 'B' },
+                { from: 'n6', fromPin: 'Out', to: 'n7', toPin: 'Emissive' }
             ],
             emissive: [
                 { from: 'n1', fromPin: 'RGB', to: 'n3', toPin: 'A' },
@@ -429,9 +437,10 @@ End Object`
                 { from: 'n6', fromPin: 'Out', to: 'n7', toPin: 'Emissive' }
             ],
             parallax: [
-                { from: 'n1', fromPin: 'Vector', to: 'n2', toPin: 'CameraVector' },
-                { from: 'n3', fromPin: 'UV', to: 'n2', toPin: 'Coordinate' },
-                { from: 'n2', fromPin: 'Offset', to: 'n4', toPin: 'UVs' },
+                { from: 'n1', fromPin: 'UV', to: 'n2', toPin: 'UV' },
+                { from: 'n1', fromPin: 'UV', to: 'n3', toPin: 'Coordinate' },
+                { from: 'n2', fromPin: 'R', to: 'n3', toPin: 'Height' },
+                { from: 'n3', fromPin: 'UV', to: 'n4', toPin: 'UV' },
                 { from: 'n4', fromPin: 'RGB', to: 'n5', toPin: 'Emissive' }
             ],
             distortion: [
@@ -460,23 +469,29 @@ End Object`
                 { from: 'n1', fromPin: 'UV', to: 'n2', toPin: 'Coordinate' },
                 { from: 'n2', fromPin: 'UV', to: 'n3', toPin: 'UV' },
                 { from: 'n3', fromPin: 'R', to: 'n4', toPin: 'In' },
-                { from: 'n4', fromPin: 'Out', to: 'n6', toPin: 'A' },
-                { from: 'n5', fromPin: 'Value', to: 'n6', toPin: 'B' }
+                { from: 'n5', fromPin: 'Value', to: 'n4', toPin: 'Threshold' },
+                { from: 'n4', fromPin: 'Out', to: 'n7', toPin: 'A' },
+                { from: 'n6', fromPin: 'Value', to: 'n7', toPin: 'B' },
+                { from: 'n7', fromPin: 'Out', to: 'n8', toPin: 'Emissive' }
             ],
             liquidblood: [
                 { from: 'n1', fromPin: 'UV', to: 'n2', toPin: 'Coordinate' },
-                { from: 'n2', fromPin: 'Normal', to: 'n4', toPin: 'In' },
-                { from: 'n4', fromPin: 'Out', to: 'n5', toPin: 'A' },
-                { from: 'n3', fromPin: 'RGB', to: 'n5', toPin: 'B' },
-                { from: 'n5', fromPin: 'Out', to: 'n6', toPin: 'Emissive' }
+                { from: 'n2', fromPin: 'UV', to: 'n3', toPin: 'UV' },
+                { from: 'n3', fromPin: 'Normal', to: 'n5', toPin: 'A' },
+                { from: 'n4', fromPin: 'Value', to: 'n5', toPin: 'B' },
+                { from: 'n5', fromPin: 'Out', to: 'n7', toPin: 'Normal' },
+                { from: 'n6', fromPin: 'Out', to: 'n7', toPin: 'Opacity' }
             ],
             gasfog: [
                 { from: 'n1', fromPin: 'UV', to: 'n2', toPin: 'Coordinate' },
                 { from: 'n1', fromPin: 'UV', to: 'n3', toPin: 'Coordinate' },
-                { from: 'n2', fromPin: 'UVs', to: 'n4', toPin: 'A' },
-                { from: 'n3', fromPin: 'UVs', to: 'n4', toPin: 'B' },
-                { from: 'n4', fromPin: 'Out', to: 'n5', toPin: 'FadeDistance' },
-                { from: 'n5', fromPin: 'Out', to: 'n6', toPin: 'Opacity' }
+                { from: 'n2', fromPin: 'UVs', to: 'n4', toPin: 'UV' },
+                { from: 'n3', fromPin: 'UVs', to: 'n5', toPin: 'UV' },
+                { from: 'n4', fromPin: 'R', to: 'n6', toPin: 'A' },
+                { from: 'n5', fromPin: 'R', to: 'n6', toPin: 'B' },
+                { from: 'n6', fromPin: 'Out', to: 'n8', toPin: 'A' },
+                { from: 'n7', fromPin: 'Out', to: 'n8', toPin: 'B' },
+                { from: 'n8', fromPin: 'Out', to: 'n9', toPin: 'Opacity' }
             ],
             glitch: [
                 { from: 'n1', fromPin: 'UV', to: 'n5', toPin: 'A' },
@@ -558,7 +573,8 @@ End Object`
                 'n3': { type: 'NOISE TEXTURE SAMPLE', role: '절차적 구름 노이즈 알파 정보', why: 'Panner로 스크롤링되는 구름 모양 노이즈 알파를 문턱값 Step 노드에 깎아내기 위해 보냅니다.', effects: '카툰 불 덩어리 외곽 형태 마스크' },
                 'n4': { type: 'STEP THRESHOLD MATH', role: '외곽 경계선을 칼날처럼 깎아내는 셀 셰이딩 연산', why: '노이즈의 완만한 그라데이션을 특정 문턱값(Threshold) 기준으로 칼로 딴 듯 대비 1과 0으로 쪼개기 위해 연결합니다.', effects: '스타일라이즈드 툰 화염, 카툰 셀 셰이더 외곽' },
                 'n5': { type: 'CONSTANT SCALER', role: '툰 외곽선 발광 증폭 배율(5) 설정', why: '셀 화염 경계선이 카툰풍으로 선명하고 영롱하게 야광으로 빛나도록 5배 글로우 값을 선언해 곱합니다.', effects: '스타일라이즈드 불꽃 글로우 엣지' },
-                'n6': { type: 'FINAL OUTPUT', role: '최종 Emissive 툰 화염 셰이더 출력', why: '경계가 칼같이 나뉜 카툰 불길 마스크에 글로우 값을 실어 최종 툰 셰이딩 발광 파이프라인을 종결합니다.', effects: '원신/귀멸스타일 카툰 화염 이펙트' }
+                'n6': { type: 'MULTIPLY MATH', role: 'Step으로 잘라낸 화염 마스크와 발광 강도 값을 곱합니다.', why: '실제 Unreal의 Multiply 노드를 의미합니다. 카툰 불길 마스크에 강도를 곱해 Emissive로 보낼 값을 만듭니다.', effects: '스타일라이즈드 불꽃 글로우 엣지' },
+                'n7': { type: 'MATERIAL OUTPUT', role: 'Unreal 머터리얼의 최종 Emissive 입력을 의미하는 출력 카드입니다.', why: 'Multiply 결과를 Material Output의 Emissive 핀으로 전달하는 종착점을 표시합니다.', effects: '원신/귀멸스타일 카툰 화염 이펙트' }
             },
             liquidblood: {
                 'n1': { type: 'INPUT COORDINATE', role: '액체 텍스처용 기본 UV 좌표', why: '점성 유체의 물살이 이중으로 비틀리게 흘러가게 만들기 위해 Panner 연산에 넘깁니다.', effects: '피웅덩이 흐름, 폭포 물살' },
@@ -582,9 +598,35 @@ End Object`
                 'n3': { type: 'SINE MATH', role: '초고속 고주파 사인 진동 파형', why: '시간값을 극단적인 주파수(Period: 0.1)로 나누어 초당 수십 번 눈을 깜빡이듯 흔들리는 신호를 빚어냅니다.', effects: '디지털 미터 진동, 형광등 깜빡임 오프셋' },
                 'n4': { type: 'STEP JOLT MATH', role: '임계 돌발 충격 지터 추출', why: '진동하는 사인 파가 특정 높은 수치에 이를 때만 순간적으로 충격값 1을 툭 뱉어내 좌표를 좌우로 찢기 위해 연결합니다.', effects: '해킹 모니터 지익- 찢어지는 격자' },
                 'n5': { type: 'ADD MATH', role: '기본 UV에 찢어지는 Jitter 값 강제 합산', why: '정상 텍스처 좌표에 돌발 지터 오프셋을 더해 화면 일부 픽셀을 순간적으로 옆으로 틀어 Jitter를 연출합니다.', effects: '글리치 노이즈 완성' },
-                'n6': { type: 'FINAL OUTPUT', role: '최종 Emissive 글리치 노이즈 렌더링', why: '찢어진 픽셀 좌표 데이터에 고강도 에러 글로우를 실어 하이테크 모니터 결함을 연출하며 종결합니다.', effects: '사이버펑크 네온 글리치, 홀로그램 해킹 경고장' }
+                'n6': { type: 'MATERIAL OUTPUT', role: 'Unreal 머터리얼의 최종 Emissive 입력을 의미하는 출력 카드입니다. 실제 엔진 노드 이름이 Glitch라는 뜻은 아닙니다.', why: '찢어진 픽셀 좌표 데이터에 고강도 에러 글로우를 실어 최종 Material Output의 Emissive 핀으로 보낸다는 흐름을 표시합니다.', effects: '사이버펑크 네온 글리치, 홀로그램 해킹 경고장' }
             }
         };
+
+        this.materialDocLinks = [
+            { keys: ['panner', 'rotator', 'texcoord', 'texture coordinate', 'uv'], label: 'Coordinates Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinates-material-expressions-in-unreal-engine' },
+            { keys: ['particle color', 'dynamic parameter'], label: 'Particle Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/particle-expressions?application_version=4.27' },
+            { keys: ['constant', 'scalar', 'vector', 'parameter'], label: 'Material Parameter Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/material-parameter-expressions-in-unreal-engine' },
+            { keys: ['multiply', 'add', 'subtract', 'sine', 'power', 'dot', 'lerp', 'linear interp', 'smoothstep', 'step', 'one minus', 'componentmask', 'component mask', 'mask'], label: 'Math Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/math-material-expressions-in-unreal-engine' },
+            { keys: ['texture sample', 'subuv', 'flipbook', 'noise texture', 'packed texture'], label: 'Textures in Unreal Engine', url: 'https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine' },
+            { keys: ['depth fade', 'scenedepth', 'scene depth', 'pixeldepth', 'pixel depth'], label: 'Depth Material Expressions', url: 'https://dev.epicgames.com/documentation/unreal-engine/depth-material-expressions-in-unreal-engine' },
+            { keys: ['fresnel'], label: 'Fresnel Material Expression', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/using-fresnel-in-your-unreal-engine-materials' },
+            { keys: ['bump', 'bumpoffset', 'parallax'], label: 'Bump Offset Material Expression', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/using-bump-offset-in-unreal-engine' },
+            { keys: ['world position offset', 'wpo', 'vertex normal', 'vertex offset'], label: 'Material Inputs: World Position Offset', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/material-inputs-in-unreal-engine' },
+            { keys: ['refraction', 'distortion'], label: 'Material Properties: Refraction', url: 'https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?lang=en-US' },
+            { keys: ['emissive', 'opacity', 'opacity mask', 'normal', 'roughness', 'specular', 'output', 'material output'], label: 'Material Inputs', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/material-inputs-in-unreal-engine' },
+            { keys: ['worldalignedtexture', 'world aligned'], label: 'Texturing Material Functions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/texturing-material-functions-in-unreal-engine' }
+            ,
+            { keys: ['spheremask', 'sphere mask', 'distance', 'distance field', 'distancetonearestsurface'], label: 'Utility Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine' },
+            { keys: ['dithertemporalaa', 'dither temporal'], label: 'DitherTemporalAA Material Expression', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine' },
+            { keys: ['vertex color', 'vertexcolor'], label: 'Vertex Color Materials', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/vertex-color-materials' },
+            { keys: ['material function', 'function input', 'function output', 'material function call'], label: 'Material Functions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/material-functions-in-unreal-engine' },
+            { keys: ['curve atlas', 'curve atlas row'], label: 'Curve Atlases in Materials', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/curve-atlases-in-materials?application_version=4.27' },
+            { keys: ['desaturation'], label: 'Image Adjustment Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/image-adjustment-material-functions-in-unreal-engine' },
+            { keys: ['camera position', 'camerapositionws', 'objectpositionws', 'absolute world position'], label: 'Vector Material Expressions', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/vector-material-expressions-in-unreal-engine' }
+        ];
+
+        this.registerAdditionalTechniquePresets();
+        this.validationIssues = this.validateNodePresetIntegrity();
 
         // Scale base preset layout coordinates to ensure spacious positioning and prevent overlaps!
         for (let preset in this.nodeLayouts) {
@@ -597,7 +639,369 @@ End Object`
         // Initialize Middle-Click Panning and Wheel Zoom Engine
         this.initPanZoom();
     }
+
+    validateNodePresetIntegrity() {
+        const issues = [];
+
+        Object.keys(this.nodeWires).forEach(preset => {
+            const nodes = this.nodeLayouts[preset] || [];
+            const nodeMap = new Map(nodes.map(node => [node.id, node]));
+
+            (this.nodeWires[preset] || []).forEach(wire => {
+                const fromNode = nodeMap.get(wire.from);
+                const toNode = nodeMap.get(wire.to);
+
+                if (!fromNode) {
+                    issues.push(`${preset}: missing source node ${wire.from}`);
+                    return;
+                }
+
+                if (!toNode) {
+                    issues.push(`${preset}: missing target node ${wire.to}`);
+                    return;
+                }
+
+                if (!((fromNode.outPins || []).includes(wire.fromPin))) {
+                    issues.push(`${preset}: ${wire.from}.${wire.fromPin} is not an output pin`);
+                }
+
+                if (!((toNode.inPins || []).includes(wire.toPin))) {
+                    issues.push(`${preset}: ${wire.to}.${wire.toPin} is not an input pin`);
+                }
+            });
+        });
+
+        if (issues.length) {
+            console.warn('[MaterialLab] Node preset validation issues:', issues);
+        }
+
+        return issues;
+    }
+
+    registerAdditionalTechniquePresets() {
+        const techniques = [
+            {
+                key: 'particlecolor',
+                title: 'Particle Color Bind (Niagara 색상/알파 바인딩)',
+                desc: 'Niagara의 Color, Alpha, Dynamic Parameter를 머터리얼에 직접 전달하는 가장 기본적인 실무 바인딩입니다. 콘솔/캐주얼 모두에서 파티클 수명 소멸과 컬러 그레이딩 제어에 필수입니다.',
+                nodes: ['Particle Color', 'ComponentMask (A)', 'Multiply', 'Opacity'],
+                tags: 'niagara particle color alpha opacity mobile console'
+            },
+            {
+                key: 'flipbook',
+                title: 'SubUV Flipbook (연속 프레임 시트 재생)',
+                desc: '폭발, 연기, 물보라처럼 시뮬레이션을 프레임 시트로 구워 사용하는 실무 표준 패턴입니다. 저사양 플랫폼에서는 실시간 계산보다 Flipbook이 훨씬 안정적입니다.',
+                nodes: ['Particle SubUV', 'Texture Sample', 'LinearInterpolate', 'Emissive'],
+                tags: 'flipbook subuv sprite sheet explosion smoke mobile'
+            },
+            {
+                key: 'alphaerosion',
+                title: 'Alpha Erosion (노이즈 기반 소멸 마스크)',
+                desc: 'Dissolve, Burn-out, Spawn-in 효과에 쓰이는 임계값 기반 알파 침식 구조입니다. SmoothStep/Step 계열로 경계 폭을 통제해 스타일라이즈드와 리얼 모두에 대응합니다.',
+                nodes: ['Texture Sample', 'SmoothStep', 'Multiply', 'Opacity Mask'],
+                tags: 'dissolve erosion smoothstep alpha mask threshold'
+            },
+            {
+                key: 'fresnelrim',
+                title: 'Fresnel Rim Light (외곽 림 발광)',
+                desc: '표면 노멀과 카메라 벡터 각도에 따라 외곽선 발광을 만드는 VFX 클래식입니다. 쉴드, 홀로그램, 피격 하이라이트, 마법 구체에 광범위하게 쓰입니다.',
+                nodes: ['Fresnel', 'Power', 'Multiply', 'Emissive'],
+                tags: 'fresnel rim shield hologram console'
+            },
+            {
+                key: 'depthfade',
+                title: 'Depth Fade Soft Edge (반투명 경계 완충)',
+                desc: '반투명 파티클이 지형과 만나는 경계의 딱딱한 절단선을 완화합니다. 안개, 물, 피웅덩이, 먼지, 포탈 가장자리에 거의 항상 검토되는 노드입니다.',
+                nodes: ['DepthFade', 'Saturate', 'Multiply', 'Opacity'],
+                tags: 'depth fade soft particle opacity fog water mobile'
+            },
+            {
+                key: 'worldaligned',
+                title: 'World Aligned UV (월드 좌표 텍스처링)',
+                desc: '메시 UV에 의존하지 않고 월드 좌표 기준으로 텍스처를 투영합니다. 지형 크랙, 눈/먼지 축적, 큰 범위 장판 효과에서 타일링 일관성을 유지합니다.',
+                nodes: ['Texture Object', 'WorldAlignedTexture', 'Multiply', 'BaseColor'],
+                tags: 'world aligned texture decal terrain console'
+            },
+            {
+                key: 'vertexoffset',
+                title: 'Vertex Offset Motion (WPO 흔들림)',
+                desc: 'World Position Offset을 이용해 메시나 리본 표면을 흔들고 밀어내는 구조입니다. 바람, 열기, 포탈 표면, 충격파 메시에 적합하지만 모바일에서는 강도를 절제해야 합니다.',
+                nodes: ['Time', 'Sine', 'Multiply', 'World Position Offset'],
+                tags: 'wpo vertex offset wind wave console'
+            },
+            {
+                key: 'mobileadditive',
+                title: 'Mobile Additive Sprite (캐주얼 저비용 발광)',
+                desc: 'Depth/Refraction/복잡한 노이즈를 줄이고 Additive + Packed Mask 위주로 구성하는 모바일 친화형 발광 파티클 패턴입니다.',
+                nodes: ['Texture Sample', 'ComponentMask (R)', 'Multiply', 'Emissive'],
+                tags: 'mobile casual additive sprite cheap overdraw'
+            },
+            {
+                key: 'softparticle',
+                title: 'Soft Particle Blend (카메라 깊이 기반 소프트 파티클)',
+                desc: 'DepthFade와 SceneDepth 기반으로 파티클 교차선을 줄이는 표준 최적화/품질 패턴입니다. AAA 연기와 캐주얼 먼지 모두에서 자주 쓰입니다.',
+                nodes: ['SceneDepth', 'Subtract', 'Saturate', 'Opacity'],
+                tags: 'soft particle scenedepth pixeldepth fog smoke'
+            },
+            {
+                key: 'channelpacked',
+                title: 'Channel Packed Masks (RGB 채널 마스크 패킹)',
+                desc: 'R/G/B/A 각각에 서로 다른 마스크를 넣어 텍스처 샘플 수를 줄이는 실무 최적화 패턴입니다. 콘솔과 모바일 모두에서 메모리/샘플 비용 절감 효과가 큽니다.',
+                nodes: ['Texture Sample', 'ComponentMask (R/G/B)', 'LinearInterpolate', 'Opacity Mask'],
+                tags: 'packed mask rgb channel optimization mobile console'
+            },
+            {
+                key: 'hueramp',
+                title: 'Hue Ramp / Gradient Map (색상 램프 보간)',
+                desc: '흑백 마스크를 컬러 램프에 매핑해 화염, 독, 마법 속성별 컬러 변주를 빠르게 만드는 패턴입니다. 아트 디렉션 변경 대응에 특히 좋습니다.',
+                nodes: ['Texture Sample', 'ComponentMask (R)', 'LinearInterpolate', 'Emissive'],
+                tags: 'gradient ramp color fire poison stylized'
+            },
+            {
+                key: 'cheapnoise',
+                title: 'Cheap Procedural Noise (저비용 절차 노이즈)',
+                desc: '비싼 3D 노이즈 대신 2D 노이즈, Panner, Multiply/Add 조합으로 충분한 무작위성을 만드는 캐주얼/모바일 실무 패턴입니다.',
+                nodes: ['TexCoord', 'Panner', 'Texture Sample', 'Opacity'],
+                tags: 'cheap noise mobile panner procedural'
+            },
+            {
+                key: 'spheremask',
+                title: 'Sphere Mask Reveal (구형 범위 생성/소멸)',
+                desc: 'SphereMask로 중심점에서 퍼지는 생성, 포탈 오픈, 충돌 범위 표시를 만드는 실무 마스크 패턴입니다.',
+                nodes: ['Absolute World Position', 'SphereMask', 'SmoothStep', 'Opacity Mask'],
+                tags: 'sphere mask reveal spawn dissolve range'
+            },
+            {
+                key: 'radialgradient',
+                title: 'Radial Gradient Mask (원형 링/범위 마스크)',
+                desc: 'RadialGradientExponential 기반으로 장판 범위, 쇼크웨이브 링, UI형 VFX 원형 마스크를 빠르게 구성합니다.',
+                nodes: ['RadialGradientExponential', 'OneMinus', 'Power', 'Opacity'],
+                tags: 'radial gradient ring shockwave decal'
+            },
+            {
+                key: 'dithertaa',
+                title: 'Dither Temporal AA Fade (불투명 디더 페이드)',
+                desc: 'Translucent 대신 Masked + DitherTemporalAA로 오브젝트/파티클을 비교적 저렴하게 페이드시키는 패턴입니다.',
+                nodes: ['Scalar Parameter', 'DitherTemporalAA', 'Multiply', 'Opacity Mask'],
+                tags: 'dither temporal aa masked fade optimization'
+            },
+            {
+                key: 'distancemask',
+                title: 'Distance Cull Fade (거리 기반 감쇄)',
+                desc: 'Camera Position과 World Position 거리 기반으로 원거리 이펙트의 알파나 발광을 줄이는 최적화 패턴입니다.',
+                nodes: ['CameraPositionWS', 'Distance', 'Saturate', 'Opacity'],
+                tags: 'distance fade lod cull optimization'
+            },
+            {
+                key: 'cameradepth',
+                title: 'Camera Depth Fade (카메라 근접 페이드)',
+                desc: '카메라에 너무 가까운 파티클이 화면을 뒤덮는 문제를 PixelDepth 계열로 완화하는 패턴입니다.',
+                nodes: ['PixelDepth', 'Divide', 'Saturate', 'Opacity'],
+                tags: 'camera depth pixeldepth opacity fade'
+            },
+            {
+                key: 'flowmap',
+                title: 'Flow Map Distortion (방향성 유체 흐름)',
+                desc: 'Flow Map 텍스처의 RG 벡터로 UV를 밀어 물, 용암, 독가스가 방향성 있게 흐르도록 만드는 패턴입니다.',
+                nodes: ['Texture Sample', 'AppendVector', 'Add', 'Customized UVs'],
+                tags: 'flow map water lava uv distortion'
+            },
+            {
+                key: 'normalblend',
+                title: 'Normal Map Blend (노멀 합성)',
+                desc: '두 노멀 맵을 BlendAngleCorrectedNormals로 합성해 표면 요철을 강화합니다.',
+                nodes: ['Texture Sample', 'Texture Sample', 'BlendAngleCorrectedNormals', 'Normal'],
+                tags: 'normal blend angle corrected normals surface'
+            },
+            {
+                key: 'twopanner',
+                title: 'Two Panner Noise (2중 패너 노이즈)',
+                desc: '서로 다른 방향과 속도의 Panner 두 개를 곱해 단조로운 텍스처 흐름을 깨는 가장 흔한 VFX 패턴입니다.',
+                nodes: ['TexCoord', 'Panner', 'Texture Sample', 'Opacity'],
+                tags: 'two panner noise fog fire energy'
+            },
+            {
+                key: 'uvrotate',
+                title: 'Rotator UV Motion (회전 UV)',
+                desc: 'Rotator 노드로 마법진, 포탈, 회오리 텍스처를 회전시키는 기본 패턴입니다.',
+                nodes: ['TexCoord', 'Rotator', 'Texture Sample', 'Emissive'],
+                tags: 'rotator uv magic circle portal'
+            },
+            {
+                key: 'objectmask',
+                title: 'Object Position Mask (오브젝트 기준 마스크)',
+                desc: 'ObjectPositionWS와 AbsoluteWorldPosition을 이용해 오브젝트 중심 기준 마스크를 만드는 패턴입니다.',
+                nodes: ['ObjectPositionWS', 'Subtract', 'Distance', 'Opacity Mask'],
+                tags: 'object position mask world position reveal'
+            },
+            {
+                key: 'distancefield',
+                title: 'Distance Field Fade (거리 필드 페이드)',
+                desc: 'DistanceToNearestSurface 기반으로 표면 접촉부, 지형 근접 연무, 오브젝트 주변 감쇄를 만드는 고급 패턴입니다.',
+                nodes: ['DistanceToNearestSurface', 'SmoothStep', 'Saturate', 'Opacity'],
+                tags: 'distance field fade surface contact fog'
+            },
+            {
+                key: 'runtimeparam',
+                title: 'Runtime Scalar Parameter (런타임 파라미터 제어)',
+                desc: 'Blueprint, Material Instance Dynamic, Niagara Dynamic Parameter로 값이 바뀌는 Scalar Parameter 제어 패턴입니다.',
+                nodes: ['Scalar Parameter', 'Time', 'Multiply', 'Emissive'],
+                tags: 'runtime scalar parameter dynamic material instance'
+            },
+            {
+                key: 'materialfunction',
+                title: 'Material Function Wrapper (함수화 패턴)',
+                desc: '반복 노드 묶음을 Material Function으로 감싸 재사용성과 유지보수성을 높이는 프로덕션 패턴입니다.',
+                nodes: ['Function Input', 'Material Function Call', 'Function Output', 'Emissive'],
+                tags: 'material function reuse library production'
+            },
+            {
+                key: 'flipbookblend',
+                title: 'Flipbook Frame Blend (프레임 보간)',
+                desc: 'Flipbook/SubUV 프레임 사이를 LinearInterpolate로 보간해 프레임 튐을 줄이는 패턴입니다.',
+                nodes: ['Texture Sample', 'Frac', 'LinearInterpolate', 'Emissive'],
+                tags: 'flipbook blend subuv frame interpolation'
+            },
+            {
+                key: 'vertexcolor',
+                title: 'Vertex Color Mask (버텍스 컬러 마스크)',
+                desc: 'Mesh Particle이나 Static Mesh VFX에서 Vertex Color 채널을 마스크로 쓰는 패턴입니다.',
+                nodes: ['Vertex Color', 'ComponentMask (R)', 'LinearInterpolate', 'BaseColor'],
+                tags: 'vertex color mask mesh particle'
+            },
+            {
+                key: 'desaturation',
+                title: 'Desaturation Hit Flash (피격 색상 플래시)',
+                desc: 'Desaturation과 Lerp로 피격 순간 색상 플래시, 흑백화, 상태 이상 강조를 만드는 패턴입니다.',
+                nodes: ['Texture Sample', 'Desaturation', 'LinearInterpolate', 'BaseColor'],
+                tags: 'desaturation hit flash color lerp'
+            }
+        ];
+
+        techniques.forEach((tech, index) => this.registerTechniquePreset(tech, index));
+    }
+
+    registerTechniquePreset(tech, index) {
+        const color = [
+            '(R=0.200000,G=0.700000,B=1.000000,A=1.000000)',
+            '(R=0.600000,G=0.900000,B=0.250000,A=1.000000)',
+            '(R=1.000000,G=0.450000,B=0.250000,A=1.000000)'
+        ][index % 3];
+
+        this.unrealCopyTexts[tech.key] = `Begin Object Class=/Script/UnrealEd.MaterialGraphNode_Comment Name="MaterialGraphNode_Comment_${tech.key}"
+    CommentWidth=760
+    CommentHeight=430
+    NodeColor=${color}
+    NodeComment="[UnrealFX] ${tech.title}"
+End Object
+Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_${tech.key}"
+End Object
+Begin Object Class=/Script/Engine.MaterialExpressionParticleColor Name="MaterialExpressionParticleColor_${tech.key}"
+End Object
+Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_${tech.key}"
+End Object`;
+
+        const presetNodes = [
+            this.createTechniqueNode('n1', tech.nodes[0], 'input', 20, 30),
+            this.createTechniqueNode('n2', tech.nodes[1], 'math', 190, 30),
+            this.createTechniqueNode('n3', tech.nodes[2], 'math', 360, 70),
+            { id: 'n4', title: 'Material Output', type: 'output', x: 540, y: 80, inPins: [tech.nodes[3]], outPins: [] }
+        ];
+
+        this.nodeLayouts[tech.key] = presetNodes;
+
+        this.nodeDescriptions[tech.key] = {
+            title: tech.title,
+            desc: `${tech.desc} 검색 키워드: ${tech.tags}.`
+        };
+
+        this.nodeWires[tech.key] = [
+            { from: 'n1', fromPin: this.getPrimaryOutputPin(presetNodes[0]), to: 'n2', toPin: this.getPrimaryInputPin(presetNodes[1]) },
+            { from: 'n2', fromPin: this.getPrimaryOutputPin(presetNodes[1]), to: 'n3', toPin: this.getPrimaryInputPin(presetNodes[2]) },
+            { from: 'n3', fromPin: this.getPrimaryOutputPin(presetNodes[2]), to: 'n4', toPin: tech.nodes[3] }
+        ];
+
+        this.nodeDetails[tech.key] = {
+            n1: { type: 'SOURCE', role: `${tech.nodes[0]} 입력을 통해 이 기술의 기준 데이터나 마스크를 가져옵니다.`, why: '그래프의 출발점을 명확히 분리하면 플랫폼별 대체 입력을 빠르게 바꿀 수 있습니다.', effects: tech.desc },
+            n2: { type: 'FILTER / TRANSFORM', role: `${tech.nodes[1]} 단계에서 입력 데이터를 목적에 맞게 추출하거나 변형합니다.`, why: '불필요한 채널과 연산을 줄이고, 후속 합성 단계에서 제어하기 쉬운 신호로 정리합니다.', effects: '콘솔/캐주얼 공통 셰이더 유지보수에 유리합니다.' },
+            n3: { type: 'COMBINE', role: `${tech.nodes[2]} 단계에서 색상, 알파, 강도, 마스크를 합성합니다.`, why: 'VFX 머터리얼 대부분은 마스크와 강도값의 곱/보간으로 최종 룩을 통제합니다.', effects: '아트 디렉션 변경 시 값만 바꿔 빠르게 대응할 수 있습니다.' },
+            n4: { type: 'MATERIAL OUTPUT', role: `Unreal 머터리얼의 ${tech.nodes[3]} 입력 핀으로 최종 결과를 전달하는 출력 카드입니다.`, why: '이 카드는 실제 커스텀 노드가 아니라 Material Output의 해당 입력 핀을 의미합니다.', effects: tech.tags }
+        };
+    }
     
+    createTechniqueNode(id, title, type, x, y) {
+        const normalized = title.toLowerCase();
+        const node = { id, title, type, x, y, inPins: ['In'], outPins: ['Out'] };
+
+        if (type === 'input') delete node.inPins;
+
+        if (normalized.includes('texcoord') || normalized.includes('texture coordinate')) {
+            node.outPins = ['UV'];
+        } else if (normalized.includes('panner') || normalized.includes('rotator')) {
+            node.inPins = ['Coordinate'];
+            node.outPins = ['UV'];
+        } else if (normalized.includes('texture sample') || normalized.includes('subuv')) {
+            node.inPins = ['UV'];
+            node.outPins = ['RGB', 'R', 'A'];
+        } else if (normalized.includes('texture object')) {
+            delete node.inPins;
+            node.outPins = ['Texture'];
+        } else if (normalized.includes('worldalignedtexture')) {
+            node.inPins = ['TextureObject'];
+            node.outPins = ['RGB'];
+        } else if (normalized.includes('multiply') || normalized.includes('add') || normalized.includes('subtract') || normalized.includes('divide') || normalized === 'distance') {
+            node.inPins = ['A', 'B'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('linearinterpolate') || normalized.includes('lerp')) {
+            node.inPins = ['A', 'B', 'Alpha'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('componentmask')) {
+            node.inPins = ['In'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('smoothstep')) {
+            node.inPins = ['Value'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('step')) {
+            node.inPins = ['In', 'Threshold'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('saturate') || normalized.includes('power') || normalized.includes('sine') || normalized.includes('frac') || normalized.includes('desaturation')) {
+            node.inPins = ['In'];
+            node.outPins = ['Out'];
+        } else if (normalized.includes('blendanglecorrectednormals')) {
+            node.inPins = ['A', 'B'];
+            node.outPins = ['Normal'];
+        } else if (normalized.includes('depthfade') || normalized.includes('scenedepth') || normalized.includes('pixeldepth') || normalized.includes('fresnel') || normalized.includes('vertex color') || normalized.includes('particle color') || normalized.includes('camera') || normalized.includes('objectposition') || normalized.includes('absolute world position') || normalized.includes('distancetonearestsurface') || normalized.includes('scalar parameter') || normalized.includes('curve atlas') || normalized.includes('function input')) {
+            delete node.inPins;
+            node.outPins = ['Out'];
+        } else if (normalized.includes('constant3vector') || normalized.includes('vertexnormalws')) {
+            delete node.inPins;
+            node.outPins = ['RGB'];
+        }
+
+        if (type === 'input' && node.inPins) delete node.inPins;
+        return node;
+    }
+
+    getPrimaryOutputPin(node) {
+        if (!node || !node.outPins || !node.outPins.length) return 'Out';
+        if (node.outPins.includes('UV')) return 'UV';
+        if (node.outPins.includes('RGB')) return 'RGB';
+        if (node.outPins.includes('Normal')) return 'Normal';
+        if (node.outPins.includes('R')) return 'R';
+        return node.outPins[0];
+    }
+
+    getPrimaryInputPin(node) {
+        if (!node || !node.inPins || !node.inPins.length) return 'In';
+        if (node.inPins.includes('Coordinate')) return 'Coordinate';
+        if (node.inPins.includes('UV')) return 'UV';
+        if (node.inPins.includes('TextureObject')) return 'TextureObject';
+        if (node.inPins.includes('Value')) return 'Value';
+        if (node.inPins.includes('In')) return 'In';
+        if (node.inPins.includes('A')) return 'A';
+        return node.inPins[0];
+    }
+
     renderGraph(presetName) {
         this.currentPreset = presetName;
         
@@ -736,14 +1140,16 @@ End Object`
         
         // Find node detail
         const presetDetails = this.nodeDetails[presetName];
-        const nodeDetail = presetDetails ? presetDetails[nodeId] : null;
+        const visualNode = (this.nodeLayouts[presetName] || []).find(n => n.id === nodeId);
+        const nodeDetail = presetDetails && presetDetails[nodeId]
+            ? presetDetails[nodeId]
+            : this.buildFallbackNodeDetail(visualNode);
         
         if (nodeDetail) {
             defaultMsg.style.display = 'none';
             detailsCard.style.display = 'flex';
             
             // Find actual visual node to read its title
-            const visualNode = (this.nodeLayouts[presetName] || []).find(n => n.id === nodeId);
             const nodeTitle = visualNode ? visualNode.title : nodeId;
             
             document.getElementById('insNodeType').innerText = nodeDetail.type || 'Material Expression';
@@ -751,9 +1157,84 @@ End Object`
             document.getElementById('insRoleText').innerText = nodeDetail.role;
             document.getElementById('insWhyText').innerText = nodeDetail.why;
             document.getElementById('insEffectsText').innerText = nodeDetail.effects;
+            const docLinks = document.getElementById('insDocLinks');
+            if (docLinks) {
+                docLinks.innerHTML = this.getOfficialDocLinksForNode(nodeTitle, nodeDetail);
+            }
         } else {
             this.clearInspector();
         }
+    }
+
+    buildFallbackNodeDetail(visualNode) {
+        if (!visualNode) return null;
+
+        const title = visualNode.title;
+        const normalized = title.toLowerCase();
+        const outputPins = visualNode.inPins && visualNode.type === 'output'
+            ? visualNode.inPins.join(', ')
+            : '';
+
+        if (visualNode.type === 'output') {
+            return {
+                type: 'MATERIAL OUTPUT',
+                role: `최종 계산 결과를 Unreal Material Output의 ${outputPins || '해당'} 입력 핀으로 전달하는 출력 카드입니다.`,
+                why: '이 카드는 별도 커스텀 노드가 아니라 실제 머터리얼의 최종 입력 위치를 표시합니다. 프리셋 이름이나 효과 이름이 엔진 노드명이라는 뜻이 아닙니다.',
+                effects: 'Emissive, Opacity, Opacity Mask, Normal, BaseColor, World Position Offset 같은 최종 셰이딩 입력 확인에 사용합니다.'
+            };
+        }
+
+        const catalog = [
+            { keys: ['texcoord', 'texture coordinate'], type: 'COORDINATE SOURCE', role: '0~1 UV 좌표를 공급합니다.', why: 'Texture Sample, Panner, Rotator, BumpOffset 같은 좌표 기반 노드의 기준 좌표로 사용됩니다.' },
+            { keys: ['panner'], type: 'UV TRANSFORM', role: 'UV + Time * Speed 형태로 텍스처 좌표를 이동시킵니다.', why: '흐르는 불, 연기, 물, 에너지 패턴처럼 일정 방향으로 움직이는 샘플링 좌표를 만들기 위해 사용합니다.' },
+            { keys: ['rotator'], type: 'UV TRANSFORM', role: 'UV를 중심점 기준으로 회전시킵니다.', why: '마법진, 포탈, 소용돌이처럼 회전하는 텍스처 흐름을 만들기 위해 사용합니다.' },
+            { keys: ['texture sample', 'noise texture', 'height texture'], type: 'TEXTURE SAMPLE', role: '텍스처를 지정 좌표에서 샘플링해 RGB/A 또는 단일 채널 값을 출력합니다.', why: '마스크, 색상, 노말, 높이, 플립북 프레임 등 실제 이미지 데이터를 그래프에 공급합니다.' },
+            { keys: ['constant3vector', 'vector parameter'], type: 'VECTOR VALUE', role: 'RGB 색상이나 3D 벡터 값을 제공합니다.', why: '색상, 노말 방향, 라이트 방향, 사용자 조절 벡터 값을 계산에 넣기 위해 사용합니다.' },
+            { keys: ['constant', 'scalar parameter'], type: 'SCALAR VALUE', role: '단일 숫자 값을 제공합니다.', why: '강도, 임계값, 속도, 페이드 거리처럼 작업자가 조절해야 하는 수치를 안정적으로 분리합니다.' },
+            { keys: ['multiply'], type: 'MATH MULTIPLY', role: 'A와 B를 곱합니다.', why: '마스크와 색상, 강도와 노이즈, 페이드 값과 알파처럼 값의 영향도를 제한하거나 증폭합니다.' },
+            { keys: ['add'], type: 'MATH ADD', role: 'A와 B를 더합니다.', why: 'UV 오프셋, 여러 마스크 합성, 글로우 보강처럼 값을 누적할 때 사용합니다.' },
+            { keys: ['sine'], type: 'PERIODIC MATH', role: '입력 값을 주기적인 파형으로 변환합니다.', why: '깜빡임, 펄스, 링 파동, 반복 흔들림처럼 시간 기반 반복 신호를 만들기 위해 사용합니다.' },
+            { keys: ['step'], type: 'THRESHOLD MATH', role: '입력이 임계값보다 크면 1, 작으면 0 계열의 경계 값을 만듭니다.', why: '카툰 셀 경계, 글리치 순간 신호, 하드 마스크처럼 선명하게 잘리는 결과가 필요할 때 사용합니다.' },
+            { keys: ['smoothstep'], type: 'THRESHOLD MATH', role: '임계 구간을 부드럽게 보간한 마스크를 만듭니다.', why: '디졸브, 페이드, 소프트 마스크에서 딱딱한 Step 경계를 완화하기 위해 사용합니다.' },
+            { keys: ['depth fade'], type: 'DEPTH MATH', role: '파티클/반투명 표면과 씬 지오메트리의 교차 경계를 부드럽게 만듭니다.', why: '연기, 물, 안개가 바닥과 만날 때 생기는 날카로운 절단선을 줄이기 위해 사용합니다.' },
+            { keys: ['bumpoffset'], type: 'PARALLAX UV OFFSET', role: '높이 맵을 기반으로 UV를 시야 방향에 맞게 오프셋합니다.', why: '평면 텍스처에 얕은 깊이감을 부여하되, 결과는 왜곡된 UV로 Texture Sample에 연결해야 합니다.' },
+            { keys: ['fresnel'], type: 'VIEW ANGLE MATH', role: '카메라 시선과 표면 노말의 각도 차이로 림 값을 만듭니다.', why: '쉴드, 홀로그램, 외곽 글로우처럼 엣지에 강한 빛을 만들기 위해 사용합니다.' },
+            { keys: ['dotproduct'], type: 'VECTOR MATH', role: '두 벡터의 방향 유사도를 계산합니다.', why: '라이트 방향, 뷰 방향, 노말 방향의 관계를 수치화해 조명/마스크 계산에 사용합니다.' },
+            { keys: ['componentmask'], type: 'CHANNEL MASK', role: 'RGB/A 또는 UV 채널 중 필요한 성분만 추출합니다.', why: 'Packed Texture, 알파, U/V 축 마스크처럼 특정 채널만 후속 계산에 사용하기 위해 분리합니다.' },
+            { keys: ['linearinterpolate', 'lerp'], type: 'MATH LERP', role: 'Alpha 값으로 A와 B 사이를 보간합니다.', why: '색상 그라데이션, 히트 플래시, 마스크 기반 재질 전환처럼 두 값을 섞을 때 사용합니다.' }
+        ];
+
+        const match = catalog.find(item => item.keys.some(key => normalized.includes(key)));
+        if (match) {
+            return {
+                type: match.type,
+                role: match.role,
+                why: match.why,
+                effects: '이 설명은 노드명 기반 자동 검증 설명입니다. 공식 문서 링크와 함께 실제 노드 용도를 확인할 수 있습니다.'
+            };
+        }
+
+        return {
+            type: 'MATERIAL EXPRESSION',
+            role: `${title} 노드 또는 머터리얼 함수 단계입니다.`,
+            why: '프리셋 그래프에서 입력 값을 다음 계산 단계로 넘기는 실무 패턴 요소입니다.',
+            effects: '해당 노드명과 연결된 공식 Material Expressions 문서를 함께 확인하세요.'
+        };
+    }
+
+    getOfficialDocLinksForNode(nodeTitle, nodeDetail) {
+        const haystack = `${nodeTitle} ${nodeDetail.type || ''} ${nodeDetail.role || ''} ${nodeDetail.why || ''} ${nodeDetail.effects || ''}`.toLowerCase();
+        const matches = this.materialDocLinks.filter(doc => doc.keys.some(key => haystack.includes(key)));
+        const unique = matches.length ? matches : [
+            { label: 'Unreal Engine Materials', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials' },
+            { label: 'Material Expressions Reference', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-material-expressions-reference' }
+        ];
+
+        return unique.slice(0, 3).map(doc => `
+            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="epic-doc-link">
+                ${doc.label} ↗
+            </a>
+        `).join('<br>');
     }
 
     clearInspector() {
@@ -762,6 +1243,8 @@ End Object`
         if (defaultMsg && detailsCard) {
             defaultMsg.style.display = 'flex';
             detailsCard.style.display = 'none';
+            const docLinks = document.getElementById('insDocLinks');
+            if (docLinks) docLinks.innerHTML = '...';
         }
     }
 
@@ -777,27 +1260,27 @@ End Object`
         // CATEGORY 1: General Node Questions (이론 학습형 질문)
         if (text.includes('역할') || text.includes('무엇') || text.includes('설명') || text.includes('왜') || text.includes('의미') || text.includes('?')) {
             if (text.includes('panner') || text.includes('패너') || text.includes('속도')) {
-                feedback.innerHTML = `🎓 <strong>AI 마스터 답변:</strong> Panner 노드는 머터리얼의 UV 좌표계를 시간(Time)에 비례해 일정한 스피드로 흐르게 만드는 핵심 수학 연산 노드입니다. <br><br>지면 마법진 회전, 칼날 위를 스크롤하는 발광 에너지 오라, 상승하는 불꽃 무늬 등을 연출할 때 무조건 쓰입니다. 성능 면에서는 단순한 UV 연산이므로 오버헤드가 거의 없습니다.`;
+                feedback.innerHTML = `🎓 <strong>Technical Note:</strong> Panner 노드는 머터리얼의 UV 좌표계를 시간(Time)에 비례해 일정한 스피드로 흐르게 만드는 핵심 수학 연산 노드입니다. <br><br>지면 마법진 회전, 칼날 위를 스크롤하는 발광 에너지 오라, 상승하는 불꽃 무늬 등을 연출할 때 자주 쓰입니다. 성능 면에서는 단순한 UV 연산이므로 오버헤드가 거의 없습니다.`;
                 feedback.classList.add('info');
                 return;
             }
             if (text.includes('depth') || text.includes('fade') || text.includes('뎁스') || text.includes('페이드')) {
-                feedback.innerHTML = `🎓 <strong>AI 마스터 답변:</strong> Depth Fade 노드는 반투명(Translucent) 오브젝트가 월드의 지형이나 불투명 오브젝트에 닿을 때, 그 경계선에서 생기는 거친 칼각 현상을 물리적 카메라 깊이를 계산해 부드럽게 연출 완화(Fade)해주는 특수 셰이더 함수입니다. <br><br>안개 기체 안개 스크롤, 피웅덩이 경계선, 잔잔한 수면 파도 가장자리에 필수로 활용됩니다.`;
+                feedback.innerHTML = `🎓 <strong>Technical Note:</strong> Depth Fade 노드는 반투명(Translucent) 오브젝트가 월드의 지형이나 불투명 오브젝트에 닿을 때, 그 경계선에서 생기는 거친 칼각 현상을 카메라 깊이 기준으로 부드럽게 완화하는 셰이더 함수입니다. <br><br>안개, 피웅덩이 경계선, 잔잔한 수면 파도 가장자리에 자주 활용됩니다.`;
                 feedback.classList.add('info');
                 return;
             }
             if (text.includes('fresnel') || text.includes('프레넬') || text.includes('외곽')) {
-                feedback.innerHTML = `🎓 <strong>AI 마스터 답변:</strong> Fresnel 노드는 카메라 뷰 벡터와 표면 노말 벡터 사이의 각도를 Dot 연산하여, 시선이 비스듬해지는 외곽선(Rim) 부위에 강력한 발광 하이라이트를 집중 유도해주는 신비로운 물리 셰이딩 수학 공식입니다. <br><br>마법 결정체 쉴드, 네온 외곽 아웃라인 글로우, 캐릭터 피격 발광막에 널리 매칭됩니다.`;
+                feedback.innerHTML = `🎓 <strong>Technical Note:</strong> Fresnel 노드는 카메라 뷰 벡터와 표면 노말 벡터 사이의 각도를 이용해 시선이 비스듬해지는 외곽선(Rim) 부위에 발광 하이라이트를 집중시키는 셰이딩 공식입니다. <br><br>쉴드, 홀로그램, 네온 외곽 아웃라인, 피격 발광막에 널리 쓰입니다.`;
                 feedback.classList.add('info');
                 return;
             }
             if (text.includes('multiply') || text.includes('곱하기') || text.includes('멀티플라이')) {
-                feedback.innerHTML = `🎓 <strong>AI 마스터 답변:</strong> Multiply 노드는 두 인풋 값을 산술 곱셈하는 연산입니다. 머터리얼 그래픽스에서는 이미지 알파 맵끼리 곱해 오버랩 마스크를 잡거나, 특정 발광 색상에 고강도 숫자(예: 50~100)를 곱해 고휘도 이미시브 블룸(Emissive Bloom)을 폭발시킬 때 주로 활용됩니다.`;
+                feedback.innerHTML = `🎓 <strong>Technical Note:</strong> Multiply 노드는 두 인풋 값을 산술 곱셈하는 연산입니다. 머터리얼 그래픽스에서는 이미지 알파 맵끼리 곱해 오버랩 마스크를 잡거나, 특정 발광 색상에 고강도 숫자(예: 50~100)를 곱해 고휘도 Emissive Bloom을 만들 때 주로 활용됩니다.`;
                 feedback.classList.add('info');
                 return;
             }
             if (text.includes('constant') || text.includes('상수') || text.includes('벡터')) {
-                feedback.innerHTML = `🎓 <strong>AI 마스터 답변:</strong> Constant(상수) 노드는 고정된 수치나 다차원 벡터를 전달하여 밝기 세기나 RGB 색상을 변함없이 선언하는 노드입니다. 1D Constant는 강도 조절에, Constant3Vector는 셰이더의 발광 색채(Emissive Color) 톤을 픽스하는 데 직결됩니다.`;
+                feedback.innerHTML = `🎓 <strong>Technical Note:</strong> Constant(상수) 노드는 고정된 수치나 다차원 벡터를 전달하여 밝기 세기나 RGB 색상을 선언하는 노드입니다. 1D Constant는 강도 조절에, Constant3Vector는 셰이더의 Emissive Color 톤 지정에 사용됩니다.`;
                 feedback.classList.add('info');
                 return;
             }
@@ -879,7 +1362,7 @@ End Object`
         }
         
         // Fallback
-        feedback.innerHTML = `🎓 <strong>VFX 마스터 조언:</strong> 입력하신 <em>"${queryText}"</em> 명령어는 유효하지만, 현재 셰이더 레이아웃에서는 노말 패닝이나 발광 곱셈 세부 수치 조절(예: <code>속도 Y축을 -2로 지정</code> 또는 <code>발광 세기를 100으로 상향</code>) 혹은 <code>Depth Fade 노드 추가</code>와 같은 구체적인 지시가 가장 알맞습니다. 다시 입력해 보세요!`;
+        feedback.innerHTML = `🎓 <strong>Technical Note:</strong> 입력하신 <em>"${queryText}"</em> 명령어는 유효하지만, 현재 셰이더 레이아웃에서는 노말 패닝이나 발광 곱셈 세부 수치 조절(예: <code>속도 Y축을 -2로 지정</code> 또는 <code>발광 세기를 100으로 상향</code>) 혹은 <code>Depth Fade 노드 추가</code>와 같은 구체적인 지시가 가장 알맞습니다.`;
         feedback.classList.add('error');
     }
 
@@ -973,7 +1456,7 @@ End Object`
             
             layouts.push({
                 id: 'n_dist_tex',
-                title: 'Normal Texture',
+                title: 'Texture Sample (Normal)',
                 type: 'math',
                 x: 520,
                 y: 380,
@@ -1002,7 +1485,7 @@ End Object`
             
             layouts.push({
                 id: 'n_dist_ref',
-                title: 'Refraction Result',
+                title: 'Material Output',
                 type: 'output',
                 x: 1000,
                 y: 410,
