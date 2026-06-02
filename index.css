@@ -2074,3 +2074,271 @@ body {
     border-color: var(--cyan-wire);
     box-shadow: 0 8px 24px rgba(0, 240, 255, 0.15);
 }
+
+/* ==========================================
+   Readability & Interaction Polish
+   ========================================== */
+:root {
+    --bg-card: rgba(16, 16, 24, 0.9);
+    --bg-card-border: rgba(255, 255, 255, 0.09);
+    --text-primary: #f7f7fb;
+    --text-secondary: #c3c3d4;
+    --text-muted: #8b8ba3;
+    --button-bg: rgba(255, 255, 255, 0.045);
+    --button-bg-hover: rgba(255, 255, 255, 0.085);
+    --focus-ring: 0 0 0 2px rgba(255, 144, 0, 0.18);
+}
+
+body {
+    font-size: 15.5px;
+    letter-spacing: 0;
+}
+
+.editor-grid-bg {
+    opacity: 0.55;
+}
+
+.radial-glow {
+    opacity: 0.55;
+}
+
+.app-container {
+    gap: 14px;
+}
+
+.card {
+    background: rgba(16, 16, 24, 0.94);
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+.panel-header,
+.workspace-tabs {
+    background: rgba(8, 8, 13, 0.78);
+}
+
+.section-desc {
+    margin-bottom: 18px;
+    max-width: 980px;
+}
+
+.section-desc h3 {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.section-desc p,
+.guide-editorial-body,
+.guide-editorial-body p,
+.detail-text,
+.console-feedback-area,
+.node-meta-info p,
+.inspector-section-content {
+    color: var(--text-secondary) !important;
+    line-height: 1.65 !important;
+}
+
+.search-bar-wrapper input,
+.material-library-search input,
+.console-input-area input,
+.chat-input-area textarea,
+.custom-recipe-textarea {
+    background: rgba(4, 4, 8, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f6f6fb !important;
+    font-size: 13px;
+}
+
+.search-bar-wrapper input::placeholder,
+.material-library-search input::placeholder,
+.console-input-area input::placeholder,
+.chat-input-area textarea::placeholder,
+.custom-recipe-textarea::placeholder {
+    color: #85859b;
+}
+
+/* Keep non-button hover states calm and stable. */
+.toc-item:hover,
+.glossary-card:hover,
+.ue-node:hover,
+.btn-copy-ue-code:hover,
+.btn-generate-recipe:hover,
+.btn-generate-custom-recipe:hover,
+.chat-input-area button:hover,
+.console-input-area button:hover {
+    transform: none !important;
+}
+
+.toc-item:hover,
+.glossary-card:hover,
+.ue-node:hover {
+    background-color: rgba(255, 255, 255, 0.045);
+}
+
+.glossary-card:hover {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 8px 20px rgba(0, 0, 0, 0.36);
+}
+
+.ue-node {
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+.ue-node:hover {
+    border-color: rgba(0, 240, 255, 0.42);
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.12), 0 5px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* Make actual controls read unmistakably as buttons. */
+button,
+.filter-btn,
+.shortcut-chip,
+.tab-btn,
+.recipe-topic-btn,
+.quick-prompt-btn,
+.node-preset-btn,
+.pill-btn,
+.glossary-action-btn,
+.btn-copy-ue-code,
+.btn-generate-recipe,
+.btn-generate-custom-recipe,
+.console-input-area button,
+.chat-input-area button {
+    min-height: 32px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.filter-btn,
+.shortcut-chip,
+.recipe-topic-btn,
+.quick-prompt-btn,
+.node-preset-btn,
+.pill-btn,
+.glossary-action-btn {
+    background: var(--button-bg);
+    border-color: rgba(255, 255, 255, 0.13);
+    color: #d5d5e2;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.filter-btn:hover,
+.shortcut-chip:hover,
+.recipe-topic-btn:hover,
+.quick-prompt-btn:hover,
+.node-preset-btn:hover,
+.pill-btn:hover,
+.glossary-action-btn:hover {
+    background: var(--button-bg-hover);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+
+.filter-btn.active,
+.shortcut-chip.active,
+.recipe-topic-btn.active,
+.node-preset-btn.active,
+.pill-btn.active {
+    background: rgba(255, 144, 0, 0.12);
+    border-color: rgba(255, 144, 0, 0.72);
+    color: #fff4df;
+    box-shadow: var(--focus-ring), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.node-preset-btn.active {
+    background: rgba(0, 255, 102, 0.13);
+    border-color: rgba(0, 255, 102, 0.76);
+    color: #effff4;
+    box-shadow: 0 0 0 2px rgba(0, 255, 102, 0.14);
+}
+
+.tab-btn {
+    min-height: 42px;
+    color: #bfc0d2;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.tab-btn.active {
+    background: rgba(255, 144, 0, 0.07);
+}
+
+.materials-category-title {
+    margin: 18px 0 8px 0;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-left: 3px solid var(--epic-orange);
+    border-radius: 6px;
+    color: #dedeeb;
+}
+
+.materials-preset-bar {
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.node-preset-btn {
+    padding: 7px 12px;
+    font-size: 11.5px;
+    line-height: 1.2;
+}
+
+.materials-workspace-split {
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.node-graph-viewport,
+.materials-inspector-sidebar,
+.node-prompt-console,
+.node-action-panel {
+    border-color: rgba(255, 255, 255, 0.10);
+    background-color: rgba(9, 9, 14, 0.82);
+}
+
+.node-graph-viewport {
+    height: 400px;
+}
+
+.ue-node {
+    background: #1a1a22;
+    border-color: #4e4e5d;
+}
+
+.ue-node-header {
+    font-size: 10.5px;
+    background: #282834;
+}
+
+.node-title-inline,
+.ue-node-pin-row {
+    font-size: 10.5px;
+}
+
+.inspector-empty-state,
+.inspector-section-content,
+.detail-text {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border-color: rgba(255, 255, 255, 0.075) !important;
+}
+
+.btn-copy-ue-code,
+.btn-generate-recipe,
+.btn-generate-custom-recipe,
+.console-input-area button {
+    box-shadow: none;
+}
+
+.btn-copy-ue-code:hover,
+.btn-generate-recipe:hover,
+.btn-generate-custom-recipe:hover,
+.console-input-area button:hover,
+.chat-input-area button:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
