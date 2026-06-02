@@ -7,6 +7,75 @@ class VfxAiEngine {
         
         // Massive Guidebook Chapters Database
         this.chapters = {
+            '0': {
+                num: '00',
+                title: '입문 로드맵 & 첫 이펙트 (Beginner Onboarding)',
+                subtitle: '유니티에서 넘어온 사용자와 언리얼 첫 사용자를 위한 작업 화면, 용어 번역, 첫 Niagara 실습 가이드',
+                content: `### 📖 Ch 0. 언리얼 VFX 첫 진입 로드맵
+이 장은 데칼, 디졸브, 최적화 같은 고급 주제로 들어가기 전에 **언리얼 에디터에서 어디를 보고, 무엇을 눌러야 하는지**를 먼저 잡아주는 입문용 관문입니다. Unity Shuriken에 익숙한 사용자도 여기서 용어를 한 번 번역한 뒤 7장으로 넘어가면 훨씬 덜 헤맵니다.
+
+---
+
+### ✅ 첫 30분 체크리스트
+1. **Content Browser 열기**: 에셋을 만들고 찾는 공간입니다. Unity의 Project 창에 가깝습니다.
+2. **Niagara System 생성**: Content Browser에서 우클릭 후 FX 또는 Niagara 메뉴에서 새 시스템을 만듭니다.
+3. **Emitter 선택**: Empty 또는 Simple Sprite Burst로 시작합니다. 처음에는 복잡한 Fluids보다 Sprite가 안전합니다.
+4. **Stack 읽기**: 나이아가라 에디터의 System, Emitter, Particle Spawn, Particle Update, Render 순서만 먼저 외웁니다.
+5. **Initialize Particle 수정**: Lifetime, Color, Sprite Size를 바꿔서 눈에 보이는 변화를 확인합니다.
+6. **Spawn Rate 또는 Spawn Burst 수정**: 계속 나오는 이펙트인지, 한 번 터지는 이펙트인지 결정합니다.
+7. **레벨에 배치 후 Simulate/Play**: 에디터 미리보기만 믿지 말고 실제 레벨에서도 보이는지 확인합니다.
+
+> [!IMPORTANT]
+> **처음에는 한 번에 하나만 바꾸세요.**
+> 초보자가 가장 많이 막히는 이유는 머터리얼, 스폰, 라이프타임, 바운드, 렌더러를 동시에 바꾸기 때문입니다. 먼저 Size 하나, Color 하나, Spawn 하나씩 바꾸며 “어느 조작이 화면에 어떤 변화를 만드는지” 연결하세요.
+
+---
+
+### 🧭 언리얼 에디터 화면 번역
+- **Content Browser**: Unity의 Project 창입니다. 머터리얼, Niagara System, 텍스처, Blueprint를 저장합니다.
+- **Viewport / Level Editor**: Unity의 Scene 창입니다. 이펙트를 배치하고 실제 크기감을 확인합니다.
+- **Details Panel**: Unity의 Inspector 창입니다. 선택한 액터나 컴포넌트의 값을 수정합니다.
+- **Blueprint Actor**: Unity의 Prefab과 MonoBehaviour 조합에 가깝습니다. 게임 로직과 컴포넌트를 묶어 재사용합니다.
+- **Material Editor**: Unity Shader Graph와 비슷하지만, 언리얼의 PBR 입력과 머티리얼 인스턴스 구조를 함께 이해해야 합니다.
+- **Niagara Stack**: Unity Particle System 모듈 목록과 비슷하지만, Spawn/Update/Render 단계가 더 명확하게 나뉩니다.
+
+---
+
+### 🔁 Unity Shuriken에서 넘어올 때 가장 먼저 외울 매핑
+- **Particle System** → **Niagara System / Niagara Emitter**
+- **Start Lifetime** → **Initialize Particle > Lifetime**
+- **Start Size** → **Initialize Particle > Sprite Size**
+- **Start Color** → **Initialize Particle > Color**
+- **Emission > Rate over Time** → **Spawn Rate**
+- **Emission > Burst** → **Spawn Burst Instantaneous**
+- **Color over Lifetime** → **Scale Color**
+- **Size over Lifetime** → **Scale Sprite Size**
+- **Velocity over Lifetime** → **Add Velocity / Forces**
+- **Noise** → **Curl Noise Force / Jitter Position**
+- **Renderer** → **Sprite Renderer / Ribbon Renderer / Mesh Renderer**
+- **Prefab에 붙여 재사용** → **Blueprint Actor 안에 Niagara Component로 배치**
+
+---
+
+### 🧪 첫 실습: 5분짜리 반짝 스파크
+1. Content Browser에서 **Niagara System**을 새로 만들고 Empty Emitter로 시작합니다.
+2. Particle Spawn에 **Initialize Particle**이 있는지 확인합니다.
+3. Lifetime을 **0.4 ~ 0.8초**, Sprite Size를 **8 ~ 24**, Color를 노랑/주황 계열로 설정합니다.
+4. Emitter Spawn에 **Spawn Burst Instantaneous**를 추가하고 Count를 **20 ~ 40**으로 둡니다.
+5. Particle Spawn에 **Add Velocity in Cone**을 넣고 위쪽으로 퍼지게 만듭니다.
+6. Particle Update에 **Drag**를 넣어 빠르게 튀었다가 속도가 줄어드는 느낌을 만듭니다.
+7. Render의 **Sprite Renderer**가 켜져 있는지 확인하고 레벨에 배치합니다.
+
+---
+
+### 🛠 초보자 증상별 빠른 복구
+- **아무것도 안 보임**: Sprite Renderer가 꺼져 있거나, Color Alpha가 0이거나, Lifetime이 너무 짧거나, 시스템이 레벨에 배치되지 않았을 수 있습니다.
+- **에디터 미리보기에서는 보이는데 레벨에서 사라짐**: Niagara System의 Bounds가 너무 작을 수 있습니다. Fixed Bounds를 넉넉하게 잡아 확인합니다.
+- **너무 작거나 너무 큼**: 언리얼 단위는 기본적으로 cm입니다. Sprite Size와 레벨 스케일을 같이 확인합니다.
+- **머티리얼을 연결하니 검게 보임**: 머티리얼 Blend Mode, Shading Model, Emissive 입력, 텍스처 Alpha 연결을 확인합니다.
+- **투명 이펙트가 너무 무거움**: 큰 반투명 Sprite가 화면에 많이 겹친 상태일 수 있습니다. 크기, 개수, Alpha 영역을 줄이고 6장의 Overdraw 항목으로 넘어갑니다.
+- **Unity에서 쓰던 모듈 이름을 못 찾겠음**: 7장의 Unity to Unreal Migration 챕터를 먼저 열고 Shuriken 용어 기준으로 찾습니다.`
+            },
             '1': {
                 num: '01',
                 title: '데칼 시스템 완전정복 (Decal Systems)',
@@ -136,7 +205,7 @@ class VfxAiEngine {
             },
             '4': {
                 num: '04',
-                title: '나이아가라 모듈 대사전 (Niagara Modules)',
+                title: 'Niagara 모듈 레퍼런스 (Niagara Modules)',
                 subtitle: 'Initialize Particle부터 Solver까지 핵심 기본 모듈 메뉴와 고급 커스텀 기능 분석',
                 content: `### 📖 Ch 4. 나이아가라(Niagara) 시각 효과 가이드북
 나이아가라(Niagara)는 에픽게임즈가 제공하는 차세대 실시간 파티클 및 이펙트 오케스트레이션 시스템입니다. 
@@ -183,8 +252,8 @@ class VfxAiEngine {
             },
             '5': {
                 num: '05',
-                title: '머터리얼 노드 대사전 (Material Expressive)',
-                subtitle: '수학 노드부터 UV 디스토션, Fresnel, Depth Fade 등 필수 마스터 노드 가이드',
+                title: 'Material 노드 레퍼런스 (Material Expressive)',
+                subtitle: '수학 노드부터 UV 디스토션, Fresnel, Depth Fade 등 실무 VFX 노드 가이드',
                 content: `### 📖 Ch 5. 언리얼 엔진 머티리얼(Materials) 가이드북
 머티리얼(Material)은 오브젝트의 표면 속성(색상, 반사율, 투명도, 굴절률 등)을 정의하고 픽셀 셰이더의 최종 렌더링 연산을 처리하는 핵심 시스템입니다.
 공식 문서: [에픽게임즈 공식 머티리얼 개요](https://dev.epicgames.com/documentation/en-us/unreal-engine/materials-in-unreal-engine)
@@ -255,10 +324,10 @@ class VfxAiEngine {
             },
             '7': {
                 num: '07',
-                title: '유니티 ➡️ 언리얼 이식 대사전 (Unity to Unreal Migration)',
+                title: 'Unity → Unreal 마이그레이션 레퍼런스 (Unity to Unreal Migration)',
                 subtitle: 'Unity Shuriken 파티클 모듈에 1:1 매핑되는 Niagara 모듈 및 Material 노드 가이드',
                 content: `### 📖 Ch 7. 유니티에서 언리얼 엔진 5로의 VFX 이식
-유니티의 Shuriken 파티클 시스템에 익숙한 이펙터 및 Technical Artist가 언리얼의 나이아가라(Niagara) 파티클 프레임워크와 머터리얼 노드로 원활하게 전환할 수 있도록 메뉴 및 속성 매핑을 집약한 전환 대사전입니다.
+유니티의 Shuriken 파티클 시스템에 익숙한 이펙터 및 Technical Artist가 언리얼의 나이아가라(Niagara) 파티클 프레임워크와 머터리얼 노드로 원활하게 전환할 수 있도록 메뉴 및 속성 매핑을 정리한 전환 레퍼런스입니다.
 
 ---
 
@@ -270,6 +339,19 @@ class VfxAiEngine {
  
         // Complete detailed VFX keyword dictionary
         this.glossary = {
+            '초보': this.chapters['0'],
+            '입문': this.chapters['0'],
+            '처음': this.chapters['0'],
+            '시작': this.chapters['0'],
+            '로드맵': this.chapters['0'],
+            '안 보임': this.chapters['0'],
+            '안보임': this.chapters['0'],
+            '사라짐': this.chapters['0'],
+            'prefab': this.chapters['0'],
+            'inspector': this.chapters['0'],
+            'project 창': this.chapters['0'],
+            'start lifetime': this.chapters['0'],
+            'start size': this.chapters['0'],
             '데칼': this.chapters['1'],
             'decal': this.chapters['1'],
             '디졸브': this.chapters['2'],
@@ -299,6 +381,30 @@ class VfxAiEngine {
             '이식': this.chapters['7'],
             'shuriken': this.chapters['7']
         };
+
+        this.officialDocs = {
+            niagara: [
+                ['Niagara Reference', 'https://dev.epicgames.com/documentation/unreal-engine/reference-for-niagara-effects-in-unreal-engine'],
+                ['Niagara System and Emitter Module Reference', 'https://dev.epicgames.com/documentation/unreal-engine/system-and-emitter-module-reference-for-niagara-effects-in-unreal-engine'],
+                ['Niagara Render Module Reference', 'https://dev.epicgames.com/documentation/unreal-engine/render-module-reference-for-niagara-effects-in-unreal-engine?lang=en-US']
+            ],
+            material: [
+                ['Unreal Engine Materials', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials'],
+                ['Material Parameter Expressions', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/material-parameter-expressions-in-unreal-engine'],
+                ['Material Properties', 'https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?lang=en-US'],
+                ['Custom Material Expressions', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/custom-material-expressions-in-unreal-engine']
+            ],
+            actor: [
+                ['Basic Components', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/basic-components-in-unreal-engine'],
+                ['Components Window', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/components-window-in-unreal-engine'],
+                ['Niagara Blueprint API', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Niagara']
+            ],
+            optimization: [
+                ['Niagara Reference', 'https://dev.epicgames.com/documentation/unreal-engine/reference-for-niagara-effects-in-unreal-engine'],
+                ['Niagara System and Emitter Module Reference', 'https://dev.epicgames.com/documentation/unreal-engine/system-and-emitter-module-reference-for-niagara-effects-in-unreal-engine'],
+                ['Unreal Engine Materials', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials']
+            ]
+        };
     }
     
     setMode(style, tier) {
@@ -314,52 +420,324 @@ class VfxAiEngine {
         const cleaned = query.trim().toLowerCase();
         
         if (!cleaned) {
-            return '질문이 비어있습니다. 궁금하신 VFX 기술(예: 데칼, 디졸브, 오버드로, 번개)을 적어주세요!';
+            return '질문이 비어있습니다. 궁금한 대상(예: Actor에 Niagara 붙이기, 모바일 Niagara 최적화, 데칼이 안 보임, 머티리얼 노드)을 적어주세요.';
         }
-        
-        // Match glossary keyword
-        let matchChapter = null;
+
+        const intent = this.inferQuestionIntent(cleaned);
+        if (intent) return this.buildIntentAnswer(query, cleaned, intent);
+
+        const matchChapter = this.findReferenceChapter(cleaned);
+        if (matchChapter) return this.buildReferenceAnswer(query, matchChapter);
+
+        return this.buildOpenEndedAnswer(query, cleaned);
+    }
+
+    hasAny(text, words) {
+        return words.some(word => text.includes(word));
+    }
+
+    inferQuestionIntent(cleaned) {
+        const isMobile = this.hasAny(cleaned, ['모바일', 'mobile', '저사양', '캐주얼', 'casual', '스위치', 'switch', 'ios', 'android']);
+        const isNiagara = this.hasAny(cleaned, ['나이아', '나이아가라', 'niagara', '이미터', 'emitter', '파티클', 'particle', 'gpu sim', 'cpu sim']);
+
+        if (this.hasAny(cleaned, ['액터', 'actor', '블루프린트', 'blueprint', '컴포넌트', 'component', 'spawn actor', '붙이', '부착', 'attach'])) {
+            return 'actorBlueprint';
+        }
+        if (isMobile && isNiagara) {
+            return 'mobileNiagara';
+        }
+        if (isMobile && this.hasAny(cleaned, ['머터리얼', 'material', '셰이더', 'shader', '노드', 'node', '오버드로', 'overdraw'])) {
+            return 'mobileMaterial';
+        }
+        if (this.hasAny(cleaned, ['어디', '메뉴', '위치', '찾', '버튼', '패널', '창', '열', 'tab', '탭', '사양', '플랫폼'])) {
+            return 'menuHelp';
+        }
+        if (this.hasAny(cleaned, ['안 보', '안보', '사라', '검게', '투명', '깨', '오류', '문제', '왜 안', '안나', '안 나'])) {
+            return 'troubleshooting';
+        }
+        if (this.hasAny(cleaned, ['최적화', '성능', '프레임', 'fps', '무거', '스파이크', '메모리', 'overdraw', '오버드로', '프로파일'])) {
+            return 'optimization';
+        }
+        if (isNiagara) {
+            return 'niagara';
+        }
+        if (this.hasAny(cleaned, ['머터리얼', 'material', '셰이더', 'shader', '노드', 'node', 'fresnel', 'panner', 'depth fade', 'lerp'])) {
+            return 'material';
+        }
+        if (this.hasAny(cleaned, ['유니티', 'unity', 'shuriken', 'prefab', 'inspector', 'start lifetime', 'start color'])) {
+            return 'unityMigration';
+        }
+        if (this.hasAny(cleaned, ['데칼', 'decal', '디졸브', 'dissolve', '화염', '불', '물', '번개', '바람', '얼음', '원소'])) {
+            return 'technique';
+        }
+        return null;
+    }
+
+    findReferenceChapter(cleaned) {
         for (let key in this.glossary) {
-            if (cleaned.includes(key)) {
-                matchChapter = this.glossary[key];
-                break;
-            }
+            if (cleaned.includes(key)) return this.glossary[key];
         }
-        
-        if (matchChapter) {
-            let reply = `## 🎓 [언리얼 VFX 백과사전 다이렉트 검색 답변]\n### Chapter ${matchChapter.num}: ${matchChapter.title}\n*질문하신 내용과 매칭되는 마스터 백과사전 단원 가이드라인입니다.*\n\n${matchChapter.content}\n\n`;
-            
-            reply += `--- \n#### 🌟 [현재 활성화된 사용자 프로파일 최적 처방]\n`;
-            if (this.selectedStyle === 'stylized') {
-                reply += `💡 **스타일라이즈드(만화풍)** 매칭: 머터리얼 단계에서 지나치게 부드러운 유체 그라데이션 연산을 피하고, **Step**이나 **SmoothStep** 노드를 적극 혼합하여 날카롭고 깔끔한 대비의 셀 셰이딩 형태 라인을 확보하세요.\n`;
-            } else {
-                reply += `💡 **리얼리스틱(실사풍)** 매칭: 세부 노이즈 마스크 텍스처를 패너로 다중 스크롤하고 **Pixel Depth Offset** 및 **Depth Fade**를 연계해 픽셀들이 지형지물에 충돌하는 끝단을 사실적으로 처리하십시오.\n`;
-            }
-            
-            if (this.selectedTier === 'casual') {
-                reply += `⚠️ **저사양 모바일(Casual)** 최적화 비법: 스폰 버스트 개수를 기존 레시피 대비 **60% 수준으로 감축**시키고 모바일용 완전 거친 셰이더(Fully Rough) 및 머터리얼의 하프 프리시전(Half Precision/16비트 소수점 연산) 옵션을 체크해 그래픽카드 연산 과열을 미연에 방지하십시오.`;
-            } else {
-                reply += `🚀 **하이엔드 콘솔/PC(AAA)** 권장 구성: GPU 이미터 전환과 고정 바운드 설정을 필수로 마친 상태에서 **Light Renderer**를 활성화하고 버텍스 셰이더 내 오프셋 변형 물리력을 가해 화려한 라이팅 부피감을 온전히 누리십시오.`;
-            }
-            
-            return reply;
-        } else {
-            return `### 🎓 [VFX 마스터 조언] "${query}" 구현을 위한 최적 설계안
-            
-입력하신 **"${query}"** 개념은 나이아가라와 머터리얼 셰이딩을 관통하는 전문 설계가 필요한 영역입니다. 에픽게임즈 공식 문서 가이드라인에 맞춘 마스터 레벨 가이드라인을 단계적으로 정립해 드립니다.
+        return null;
+    }
 
-#### 1단계: 어떤 설계부터 해야할지 모르겠다면
-모든 VFX는 **[머터리얼 셰이더 설계 -> 나이아가라 이미터 스폰 배치 -> 성능 프로파일링 및 최적화]** 순으로 밟아야 트러블슈팅이 명확해집니다.
-- **핵심 머터리얼 구성**: 텍스처 알파만으로 깎아내면 끝단이 뭉개지므로 **Step** 노드로 마스킹하고 **Opacity Mask** 핀에 주입하는 **Masked** 셰이더로 기반을 닦으십시오.
-- **나이아가라 구성**: 파티클 수가 수백 단위 이상이면 Emitter Properties에서 **GPU Compute Sim**으로 과감히 올리고 **Fixed Bounds** 영역을 확보하십시오.
+    buildIntentAnswer(originalQuery, cleaned, intent) {
+        const profileLine = this.selectedTier === 'casual'
+            ? '현재 프로파일은 **Casual/모바일 기준**이므로 파티클 수, 반투명 면적, 텍스처 샘플 수를 먼저 줄이는 방향이 좋습니다.'
+            : '현재 프로파일은 **AAA Console/PC 기준**이므로 GPU Sim, Fixed Bounds, 고품질 Material Technique까지 확장해도 됩니다.';
 
-#### 2단계: 추천하는 머터리얼 마스터 노드
-- 물과 불의 흐름을 빚어낼 때: **Panner (패너)** 노드를 활용하십시오.
-- 투명 경계선이 칼같이 잘리는 그래픽 불량을 지울 때: **Depth Fade (뎁스 페이드)** 노드를 곱하십시오.
-- 외곽선 발광 글로우로 신비감을 극대화할 때: **Fresnel (프레넬)** 노드를 엮어 보간하십시오.
+        const answers = {
+            actorBlueprint: `### Actor / Blueprint 기준 답변
+질문이 Actor 또는 Blueprint 쪽으로 해석됩니다. 이 경우 머터리얼 노드부터 설명하기보다 **Niagara Component를 Actor에 어떻게 소유시킬지**가 먼저입니다.
 
-현재 화면 좌측 목차(Chapter 1~6)에서 원하시는 챕터를 누르시면 책 전체 분량에 준하는 방대한 레시피와 팁이 담긴 정형 백과사전 문서를 상세히 탐독하실 수 있습니다. 추가적인 셰이더 구성 질문은 언제든지 이곳에 타이핑해 주세요!`;
+#### 권장 구조
+- **반복 사용 이펙트**: Blueprint Actor 안에 **Niagara Component**를 추가하고, 필요할 때 Activate/Deactivate로 제어합니다.
+- **일회성 폭발/피격**: Blueprint나 C++에서 **Spawn System at Location / Attached**로 생성하고 Auto Destroy 또는 Pooling을 켭니다.
+- **캐릭터 소켓 부착**: Skeletal Mesh의 Socket 이름에 맞춰 **Spawn System Attached**를 사용합니다. 검기, 버프 오라, 발밑 먼지는 이 방식이 안정적입니다.
+- **파라미터 전달**: Actor 변수 값을 Niagara User Parameter로 넘기고, Niagara에서 Dynamic Parameter 또는 Renderer Binding으로 Material에 전달합니다.
+
+#### 자주 막히는 지점
+- 레벨에서 안 보이면 Component가 비활성화됐거나 Auto Activate가 꺼져 있을 수 있습니다.
+- 캐릭터 이동 중 위치가 틀어지면 World Space/Local Space, Attach Location Rule을 확인하세요.
+- 반복 스폰이 많으면 Actor를 계속 생성하지 말고 Niagara Component 재사용 또는 Pooling을 검토하세요.
+
+#### 관련 메뉴
+- **Production Guide > 입문 로드맵**: Actor, Component, Blueprint 개념 번역
+- **Production Guide > Niagara 모듈 레퍼런스**: Niagara Stack과 User Parameter 이해
+- **Niagara System Planner**: 어떤 Renderer/Spawn 구조를 쓸지 선택`,
+
+            mobileNiagara: `### 모바일 Niagara 사양 기준 답변
+질문은 모바일/저사양 Niagara 최적화로 해석됩니다. 모바일에서는 “GPU가 빠르다”보다 **반투명 오버드로, 파티클 개수, 머티리얼 샘플 수**가 먼저 병목이 됩니다.
+
+#### 모바일 권장 기준
+- **Sim Target**: 단순 Sprite는 CPU Sim도 충분합니다. 대량 파티클이라도 모바일 GPU Compute 지원과 발열을 먼저 확인하세요.
+- **Spawn Count**: 화면 가까운 이펙트는 Burst 10~40, 지속형 Spawn Rate는 초당 10~60부터 시작하세요.
+- **Renderer**: Sprite 중심으로 가고, Mesh Renderer/Light Renderer는 매우 제한적으로 씁니다.
+- **Bounds**: Fixed Bounds는 꼭 잡되, 너무 크게 잡으면 불필요하게 계속 렌더됩니다.
+- **Collision/Event**: 실시간 Collision Event는 모바일에서 비쌉니다. 필요하면 바닥 히트 위치를 Blueprint에서 한 번 계산해 넘기는 방식이 낫습니다.
+- **텍스처**: Flipbook/SubUV를 적극 활용하고, 실시간 Fluids/복잡한 Curl Noise는 피합니다.
+
+#### 관련 메뉴
+- **Production Guide > 성능 최적화 & 프로파일링**: Overdraw, LOD, Pooling
+- **Material Technique Library > Mobile Additive Sprite**
+- **Material Technique Library > Channel Packed Masks**
+- **Material Technique Library > Cheap Procedural Noise**
+- **Niagara System Planner**: 플랫폼을 Casual로 놓고 구성안 생성
+
+${profileLine}`,
+
+            mobileMaterial: `### 모바일 Material / Shader 기준 답변
+모바일 VFX 머티리얼은 “멋진 노드”보다 **샘플 수, Blend Mode, 화면 점유율**을 관리하는 쪽이 품질을 좌우합니다.
+
+#### 우선순위
+- **Additive 또는 Masked**를 우선 검토하고, 큰 Translucent Sprite는 줄입니다.
+- **Channel Packed Masks**로 R/G/B/A에 마스크를 나눠 담아 Texture Sample 수를 줄입니다.
+- **Refraction, SceneDepth, 복잡한 Noise**는 기기별 비용 차이가 큽니다. 꼭 필요한 컷신/보스 연출에만 제한하세요.
+- **Depth Fade**는 유용하지만 남발하면 비용이 누적됩니다. 큰 안개보다 가장자리 문제를 해결하는 용도로 쓰세요.
+
+#### 관련 메뉴
+- **Material Technique Library > Mobile Additive Sprite**
+- **Material Technique Library > Channel Packed Masks**
+- **Material Technique Library > Depth Fade Soft Edge**
+- **Production Guide > 성능 최적화 & 프로파일링**`,
+
+            menuHelp: this.buildMenuHelpAnswer(cleaned),
+
+            troubleshooting: `### 증상 기반 트러블슈팅 답변
+질문은 “왜 안 보이거나 이상하게 보이는가” 쪽으로 해석됩니다. 아래 순서로 확인하면 원인 분리가 빠릅니다.
+
+#### 1. Niagara 자체가 재생되는지
+- System/Component가 Active인지 확인합니다.
+- Lifetime이 너무 짧거나 Spawn Count가 0인지 확인합니다.
+- 레벨 배치 후 Play/Simulate에서도 보이는지 확인합니다.
+
+#### 2. Bounds 문제인지
+- 에디터 미리보기에서는 보이는데 레벨/카메라에서 사라지면 **Fixed Bounds**가 작을 가능성이 큽니다.
+- 움직이는 Actor에 붙인 이펙트라면 Local Space와 Bounds를 같이 확인하세요.
+
+#### 3. Material 문제인지
+- Alpha가 0이거나 Particle Color Alpha가 죽어 있을 수 있습니다.
+- Translucent/Masked/Additive Blend Mode가 의도와 맞는지 확인합니다.
+- 검게 보이면 Emissive, Shading Model, Texture Sample Sampler Type을 확인하세요.
+
+#### 관련 메뉴
+- **Production Guide > 입문 로드맵 & 첫 이펙트**: “안 보임” 빠른 복구
+- **Material Technique Library > Particle Color Bind**
+- **Material Technique Library > Depth Fade Soft Edge**
+- **Production Guide > 성능 최적화 & 프로파일링**`,
+
+            optimization: `### VFX 최적화 기준 답변
+최적화 질문은 항상 **렌더 비용**, **시뮬레이션 비용**, **스폰/메모리 비용**으로 나눠 봐야 합니다.
+
+#### 렌더 비용
+- 반투명 Sprite가 화면을 크게 덮으면 Overdraw가 급증합니다.
+- Shader Complexity 뷰에서 흰색에 가까우면 크기/알파 영역/파티클 수를 줄이세요.
+- Light Renderer, Refraction, SceneDepth는 고비용 후보입니다.
+
+#### 시뮬레이션 비용
+- Collision, Event Handler, Curl Noise, Mesh Sampling은 파티클 수가 늘수록 부담이 큽니다.
+- GPU Sim은 만능이 아니라 Bounds, 플랫폼 지원, 읽기/이벤트 제약을 함께 봐야 합니다.
+
+#### 스폰/메모리 비용
+- 반복 생성 이펙트는 Pooling을 켭니다.
+- 먼 거리 LOD에서는 Spawn Rate와 Renderer를 줄이거나 끕니다.
+
+#### 관련 메뉴
+- **Production Guide > 성능 최적화 & 프로파일링**
+- **Material Technique Library > Mobile Additive Sprite**
+- **Material Technique Library > Channel Packed Masks**
+- **Niagara System Planner**`,
+
+            niagara: `### Niagara 질문 답변
+Niagara 질문은 먼저 **System / Emitter / Particle Spawn / Particle Update / Renderer** 중 어디를 다루는지 나누면 답이 선명해집니다.
+
+#### 판단 기준
+- “처음 생길 때 값”이면 **Particle Spawn**입니다. Initialize Particle, Add Velocity, Spawn Location이 여기에 들어갑니다.
+- “살아있는 동안 계속 변하는 값”이면 **Particle Update**입니다. Drag, Gravity, Curl Noise, Scale Color가 여기에 들어갑니다.
+- “어떻게 그릴지”는 **Renderer**입니다. Sprite, Ribbon, Mesh, Light Renderer를 선택합니다.
+- “Actor나 게임플레이에서 값 전달”은 **User Parameter / Blueprint Binding** 영역입니다.
+
+#### 관련 메뉴
+- **Production Guide > Niagara 모듈 레퍼런스**
+- **Niagara System Planner**
+- **Material Technique Library > Particle Color Bind**`,
+
+            material: `### Material Graph 질문 답변
+Material 질문은 먼저 출력 목표를 정하세요. VFX에서는 대개 **Emissive**, **Opacity/Opacity Mask**, **Normal**, **Refraction**, **World Position Offset** 중 하나입니다.
+
+#### 출력별 추천
+- 흐르는 에너지: **Panner + Texture Sample + Multiply Emissive**
+- 외곽 발광: **Fresnel Rim Light**
+- 부드러운 지형 경계: **Depth Fade Soft Edge**
+- 저비용 모바일: **Mobile Additive Sprite / Channel Packed Masks**
+- 소멸/생성: **Alpha Erosion**
+- 연기/폭발 시트: **SubUV Flipbook**
+
+#### 관련 메뉴
+- **Material Technique Library**에서 위 기술명을 검색하세요.
+- 제작 레시피가 필요하면 **Effect Technique Reference > Dissolve & Fade / Elemental VFX**를 확인하세요.`,
+
+            unityMigration: `### Unity → Unreal 전환 기준 답변
+Unity Shuriken 용어로 질문했다면 언리얼에서는 Niagara Stack 단계로 번역해야 합니다.
+
+#### 빠른 번역
+- Particle System → Niagara System / Emitter
+- Start Lifetime → Initialize Particle > Lifetime
+- Start Size → Initialize Particle > Sprite Size
+- Start Color → Initialize Particle > Color
+- Emission Rate → Spawn Rate
+- Burst → Spawn Burst Instantaneous
+- Color over Lifetime → Scale Color
+- Size over Lifetime → Scale Sprite Size
+- Renderer → Sprite/Ribbon/Mesh Renderer
+- Prefab에 붙이기 → Blueprint Actor + Niagara Component
+
+#### 관련 메뉴
+- **Production Guide > Unity → Unreal 마이그레이션**
+- **Production Guide > 입문 로드맵**
+- **Niagara System Planner**`,
+
+            technique: `### 제작 기법 레퍼런스 안내
+질문은 특정 이펙트 제작 기법으로 해석됩니다. 데칼/디졸브/원소별 제작법은 메인 가이드가 아니라 별도 레퍼런스 탭에서 보는 것이 좋습니다.
+
+#### 관련 메뉴
+- **Effect Technique Reference > Decal Projection**: 데칼, 탄흔, 마법진, DBuffer
+- **Effect Technique Reference > Dissolve & Fade**: 소멸, 생성, 노이즈 마스크, Dynamic Parameter
+- **Effect Technique Reference > Elemental VFX**: 화염, 물, 번개, 바람, 얼음
+- **Material Technique Library**: 실제 노드 패턴 검색`
+        };
+
+        const answer = answers[intent] || this.buildOpenEndedAnswer(originalQuery, cleaned);
+        return `${answer}\n\n${this.getOfficialDocsBlock(intent, cleaned)}`;
+    }
+
+    getOfficialDocsBlock(intent, cleaned) {
+        const docGroups = new Set();
+        if (['actorBlueprint', 'menuHelp', 'unityMigration'].includes(intent) || this.hasAny(cleaned, ['actor', '액터', 'blueprint', '블루프린트', 'component', '컴포넌트'])) {
+            docGroups.add('actor');
         }
+        if (['mobileNiagara', 'niagara', 'optimization'].includes(intent) || this.hasAny(cleaned, ['나이아', 'niagara', 'emitter', '이미터', '파티클'])) {
+            docGroups.add('niagara');
+        }
+        if (['mobileMaterial', 'material', 'optimization', 'technique'].includes(intent) || this.hasAny(cleaned, ['material', '머터리얼', 'shader', '셰이더', '노드'])) {
+            docGroups.add('material');
+        }
+        if (['mobileNiagara', 'mobileMaterial', 'optimization'].includes(intent) || this.hasAny(cleaned, ['모바일', '최적화', '성능', 'overdraw', '오버드로'])) {
+            docGroups.add('optimization');
+        }
+        if (!docGroups.size) {
+            docGroups.add('niagara');
+            docGroups.add('material');
+        }
+
+        const links = [];
+        docGroups.forEach(group => {
+            (this.officialDocs[group] || []).forEach(([label, url]) => {
+                if (!links.some(item => item[1] === url)) links.push([label, url]);
+            });
+        });
+
+        return `#### 공식 Unreal Engine 매뉴얼
+${links.slice(0, 6).map(([label, url]) => `- [${label}](${url})`).join('\n')}`;
+    }
+
+    buildMenuHelpAnswer(cleaned) {
+        const rows = [
+            ['actor', '액터', 'Production Guide > 입문 로드맵', 'Actor, Component, Blueprint 기본 관계를 먼저 확인하세요.'],
+            ['blueprint', '블루프린트', 'Production Guide > 입문 로드맵', 'Niagara Component를 Blueprint Actor에 붙이는 흐름과 연결됩니다.'],
+            ['niagara', '나이아가라', 'Production Guide > Niagara 모듈 레퍼런스 / Niagara System Planner', 'Stack 구조를 보려면 레퍼런스, 구성안을 만들려면 Planner가 맞습니다.'],
+            ['material', '머터리얼', 'Material Technique Library', '노드 패턴, 모바일/콘솔 기술, 그래프 구성을 검색하세요.'],
+            ['decal', '데칼', 'Effect Technique Reference > Decal Projection', 'DBuffer, 투사, 탄흔, 마법진 제작법은 이쪽입니다.'],
+            ['dissolve', '디졸브', 'Effect Technique Reference > Dissolve & Fade', '노이즈 침식, 생성/소멸, Dynamic Parameter를 봅니다.'],
+            ['mobile', '모바일', 'Production Guide > 성능 최적화 & 프로파일링', 'Overdraw, Pooling, LOD, 저비용 Material 패턴을 확인하세요.'],
+            ['unity', '유니티', 'Production Guide > Unity → Unreal 마이그레이션', 'Shuriken 용어를 Niagara 용어로 번역합니다.']
+        ];
+
+        const hits = rows.filter(([en, ko]) => cleaned.includes(en) || cleaned.includes(ko));
+        const list = (hits.length ? hits : rows).slice(0, 4).map(([, ko, menu, note]) => `- **${ko}**: ${menu} - ${note}`).join('\n');
+
+        return `### 메뉴/항목 위치 안내
+질문에서 찾으려는 단어를 기준으로 관련 메뉴를 추론했습니다.
+
+${list}
+
+검색창에서 같은 단어를 입력하면 관련 탭으로 이동하거나 해당 레퍼런스 항목을 찾을 수 있습니다.`;
+    }
+
+    buildReferenceAnswer(query, chapter) {
+        return `### Reference Match: ${chapter.title}
+질문 **"${query}"**은(는) Production Guide의 **${chapter.title}** 항목과 관련이 높습니다.
+
+#### 먼저 볼 부분
+- 개념 설명이 필요하면 해당 챕터 본문을 확인하세요.
+- 실제 제작 레시피가 필요하면 **Effect Technique Reference**를 확인하세요.
+- 노드 구조가 필요하면 **Material Technique Library**에서 관련 노드명을 검색하세요.
+
+#### 질문을 더 구체화하는 방법
+- “어디서 설정해?”라고 물으면 메뉴 위치 중심으로 답변합니다.
+- “왜 안 보여?”라고 물으면 트러블슈팅 순서로 답변합니다.
+- “모바일에서 가능해?”라고 물으면 플랫폼 비용 기준으로 답변합니다.
+
+${this.getOfficialDocsBlock('menuHelp', query.toLowerCase())}`;
+    }
+
+    buildOpenEndedAnswer(query, cleaned) {
+        const likelyMenu = this.buildMenuHelpAnswer(cleaned);
+        return `### VFX Technical Direction: "${query}"
+질문이 특정 챕터 하나로 딱 고정되지는 않지만, 실무적으로는 아래 순서로 접근하는 것이 좋습니다.
+
+#### 1. 먼저 대상 분류
+- 게임 오브젝트/배치 문제면 **Actor / Blueprint / Niagara Component** 문제입니다.
+- 움직임과 생성 규칙이면 **Niagara System / Emitter / Spawn / Update** 문제입니다.
+- 색, 투명도, 굴절, 발광이면 **Material Graph** 문제입니다.
+- 프레임 하락이면 **Overdraw / Spawn Count / Shader Cost / Pooling** 문제입니다.
+
+#### 2. 다음 질문으로 좁히기
+- “이걸 Actor에 붙이는 방법”
+- “모바일에서 이 Niagara 구성이 안전한지”
+- “Material에서 어떤 노드 패턴을 써야 하는지”
+- “안 보이는 원인을 어디서 확인할지”
+
+${likelyMenu}`;
     }
 
     generateCustomVfxRecipe(promptText) {
